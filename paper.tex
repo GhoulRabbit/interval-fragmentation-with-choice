@@ -1,0 +1,2201 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\,d}
+\newcommand{\norm}[1]{\left\|#1\right\|_E}
+\newcommand{\pnorm}[2]{\left\|#1\right\|_{L^{#2}(\PP)}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\law}{\Longrightarrow}
+\newcommand{\dt}{\partial_t}
+\hypersetup{pdftitle={Fluctuations and extreme spacings in interval fragmentation with choice},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Fluctuations and extreme spacings\\ in interval fragmentation with choice\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We answer Maillard and Paquette's questions on Gaussian fluctuations
+and the scale of the largest interval for max-\(k\) and min-\(k\)
+processes with \(k\ge1\). The empirical spacing distributions satisfy a functional central
+limit theorem, with root mean square error of order \(n^{-1/2}\) in Kolmogorov
+distance for ordinary spacings and in the weighted norm of Maillard
+and Paquette for size-biased spacings. All positive moments of both
+normalized errors converge. The fluctuations are asymptotically independent of the entire history of spacings above
+any threshold \(h_n\) with \(nh_n\to\infty\). Births on the smallest
+spacing scale \(n^{-2}\) form an independent Poisson limit.
+The extreme max-\(k\) spacings
+converge to a Poisson process with spatial marks. For min-\(k\), \(k>1\),
+the largest spacing has order \(n^{-1/k}\) and its upper tail has
+logarithmic asymptotic \(-nz^k\) at levels \(z\to0\) with \(nz^k\to\infty\).
+We also prove the almost sure spacing law for every choice distribution
+on \((0,1]\). If its upper support endpoint is \(b\), the limiting
+spacing law has mean \(b\), and intervals that are never split after
+their birth have total length \(1-b\). We pass jointly to the spacing
+and selection distributions.
+On successive time intervals a contraction applied after subtracting
+the martingale controls fluctuations, including the contributions of
+large spacings.
+
+\section{Spacing laws and fluctuations}
+
+Divide a unit interval at one of \(k\) proposed uniform points, retaining
+the point in the longest of the sampled intervals. In the max-\(2\)
+case Maillard and Paquette predicted that the longest remaining interval
+has length about \((\log n)/(2n)\) after \(n\) cuts. Their evidence was
+the exponential tail of the limiting empirical spacing distribution.
+There is a difficulty in passing from this limit to the prediction.
+A single exceptional interval contributes only \(1/n\) to the empirical
+distribution, below even the scale of its Gaussian fluctuations.
+
+We study both scales. Maillard and Paquette asked for rates of convergence,
+a possible central limit theorem and the order of the largest spacing
+in \cite[pp.~5--6]{MP}. They also asked after Theorem~1.1 how far the
+hypotheses of their almost sure limit theorem could be relaxed. We first
+give the exact answer to the latter question. In particular, atoms of the
+choice law are allowed.
+
+Start with \(r\) intervals of fixed positive lengths summing to one.
+For the current partition \(\cI\) let
+\[
+ D(z)=\sum_{I\in\cI}|I|\ind_{\{|I|\le z\}} .
+\]
+Draw \(U\) with distribution function \(\Psi\) on \((0,1]\).
+Choose an interval of length \(\inf\{z:D(z)\ge U\}\), breaking ties
+uniformly, and cut it at a uniform point. All draws are fresh.
+The max-\(k\) and min-\(k\) laws are respectively
+\(\Psi(u)=u^k\) and \(\Psi(u)=1-(1-u)^k\). The latter keeps the point
+in the shortest sampled interval. These formulas define both processes
+also for real \(k\ge1\).
+
+Throughout, \(\cI_n\) is the partition with \(n\) intervals, after
+\(n-r\) cuts. Its ordinary and size-biased spacing distributions are
+\[
+ G_n(x)=\frac1n\sum_{I\in\cI_n}\ind_{\{n|I|\le x\}},\qquad
+ F_n(x)=\sum_{I\in\cI_n}|I|\ind_{\{n|I|\le x\}} .
+\]
+Write \(E=L^1((0,\infty),dx/x^2)\) and
+\(b=\inf\{u:\Psi(u)=1\}\). Thus \(0<b\le1\).
+
+\begin{theorem}[Arbitrary choices]\label{th:lln}
+There is a deterministic probability density \(f\) on \((0,\infty)\),
+independent of the initial partition, such that, almost surely,
+\[
+ G_n(x)\longrightarrow G(x)=\int_0^x f(y)\dd y,\qquad
+ F_n(x)\longrightarrow F(x)=\int_0^x y f(y)\dd y .
+\]
+The convergence of \(G_n\) is uniform on the half-line.
+We have \(F_n\to F\) locally uniformly on \([0,\infty)\) and
+\(\norm{F_n-F}\to0\).
+The density is nonincreasing and satisfies
+\begin{equation}\label{eq:profile}
+ f(x)=\int_{(x,\infty)}\frac{d\Psi(F(y))}{y},\qquad
+ \int_0^\infty y f(y)\dd y=b .
+\end{equation}
+Call an interval permanent if it is never cut after its birth. Assign
+birth time zero to the initial intervals. Almost surely, the total length
+of all permanent intervals is \(1-b\). More precisely, on \([0,\infty]\)
+we have \(dF_n\Rightarrow dF+(1-b)\delta_\infty\), and
+\[
+ \sum_{\substack{I\in\cI_n\\ I\ \text{eventually cut}}}
+    |I|\delta_{n|I|}\ \xrightarrow{\rm w}\ dF
+ \quad\text{on }[0,\infty).
+\]
+\end{theorem}
+
+Thus the mean is one exactly when \(\Psi(u)<1\) for every \(u<1\).
+Maillard and Paquette point out after Assumption~1.1 of \cite{MP2}
+that a cutoff \(b<1\) can prevent the longest intervals from splitting.
+This obstructs tightness of the size-biased laws on the finite half-line.
+The ordinary laws still converge to a deterministic probability law,
+losing exactly \(1-b\) of their first moment.
+
+For example, the deterministic choice \(U=b\) gives
+\(f(x)=(2b)^{-1}\ind_{\{0<x<2b\}}\). At \(b=1\) this is Kakutani's
+longest-interval rule. The uniform choice \(\Psi(u)=u\) gives
+\(f(x)=e^{-x}\).
+
+For the fluctuation theorem we impose
+\begin{equation}\label{eq:reg}
+ \begin{gathered}
+ \Psi\in C^1[0,1],\quad \psi=\Psi',\quad
+ \tau(v)=1-\Psi(1-v),\\
+ \tau(v)\ge c v^p,\qquad
+ 0\le\psi(1-v)\le C v^{p-1}\quad(0<v\le1)
+ \end{gathered}
+\end{equation}
+for some \(p\ge1\) and constants \(0<c\le C<\infty\).
+This includes max-\(k\) with \(p=1\) and min-\(k\) with \(p=k\).
+Under \eqref{eq:reg}, \(f\) is positive and continuous and
+\(f'=-\psi(F)f\) on \((0,\infty)\), by \eqref{eq:profile}.
+
+\Needspace{15\baselineskip}
+\begin{theorem}[Gaussian fluctuations]\label{th:clt}
+Under \eqref{eq:reg}, the pair
+\[
+ \sqrt n\,(F_n-F,\ G_n-G)
+\]
+converges to a centered Gaussian pair \((Z,W)\). The first component
+converges in \(E\) and locally uniformly in \(x\), jointly with uniform
+convergence of the second on \([0,\infty]\).
+The law is specified by \eqref{eq:white}, \eqref{eq:cov} and
+\eqref{eq:detlimit} below.
+For \(x>0\),
+\begin{equation}\label{eq:T}
+ W(x)=\frac{Z(x)}x+\int_0^x\frac{Z(y)}{y^2}\dd y .
+\end{equation}
+Both components have continuous versions, with value zero at the origin.
+For each \(x>0\) their variances are strictly positive. For every
+real \(j>0\),
+\begin{equation}\label{eq:rate}
+ \begin{aligned}
+ n^{j/2}\EE\norm{F_n-F}^j&\longrightarrow\EE\norm Z^j\in(0,\infty),\\
+ n^{j/2}\EE\|G_n-G\|_\infty^j&\longrightarrow
+                   \EE\|W\|_\infty^j\in(0,\infty).
+ \end{aligned}
+\end{equation}
+\end{theorem}
+
+We prove the time-dependent form in
+Sections~\ref{sec:noise}--\ref{sec:depois}. Weak convergence and
+continuous functionals of the fixed-count fields use the measurable
+continuous interpolations in Section~\ref{sec:interp}. The errors
+in \eqref{eq:rate} are those of the original empirical distributions.
+
+Write \(M_n=\max_{I\in\cI_n}|I|\) and let \(l(I)\) denote the left
+endpoint of an interval. Our first extreme value result concerns a
+positive density of ranks at one.
+
+\begin{theorem}[Poisson extreme spacings]\label{th:poi}
+Suppose \(\Psi\in C^1[0,1]\), \(\lambda=\psi(1)>0\), and
+\[
+ \omega(v)=\sup_{0\le w\le v}|\psi(1-w)-\lambda|,\qquad
+ \int_0^1\omega(v)\frac{dv}{v}<\infty .
+\]
+Then \(A=\lim_{x\to\infty} e^{\lambda x} f(x)\) exists in \((0,\infty)\).
+On \([0,1]\times\R\),
+\begin{equation}\label{eq:poi}
+ \sum_{I\in\cI_n}\delta_{(l(I),\,\lambda n|I|-\log n)}
+ \ \law\ \operatorname{PPP}\left(du\,\frac A\lambda e^{-y}\dd y\right).
+\end{equation}
+Convergence holds also on every strip \([0,1]\times[y_0,\infty)\)
+as finite point measures. In particular
+\[
+ \PP(\lambda nM_n-\log n\le y)\longrightarrow
+ \exp\left(-\frac A\lambda e^{-y}\right).
+\]
+\end{theorem}
+
+\begin{theorem}[Vanishing density at the upper endpoint]\label{th:min}
+Suppose \eqref{eq:reg} holds with \(p>1\).
+Then \(n^{1/p}M_n\) and its reciprocal are tight.
+For constants \(C_0,c_1,C_1>0\), whenever \(z>0\),
+\(nz\ge C_0\) and \(nz^p\le1\),
+\begin{equation}\label{eq:small}
+ c_1(nz^p)^{-1/(p-1)}
+ \le -\log\PP(M_n\le z)
+ \le C_1(nz^p)^{-1/(p-1)} .
+\end{equation}
+If also \(\psi(1-v)\sim d p v^{p-1}\) as \(v\downarrow0\), with \(d>0\),
+then along all sequences \(z\to0\), \(nz^p\to\infty\),
+\begin{equation}\label{eq:large}
+ \log\PP(M_n>z)\sim -d n z^p .
+\end{equation}
+\end{theorem}
+
+For min-\(2\) the discussion on p.~6 of \cite{MP} gives the exponent
+\(M_n=n^{-1/2+o(1)}\). Theorem~\ref{th:min} identifies the scale up to
+tight factors with tight reciprocals and gives the two tails. For
+min-\(k\), \(k>1\), we have \(d=1\). The empirical spacing law has a power tail
+\cite[Proposition~9.4]{MP}. The exponent of \(n\) in the scale of
+\(M_n\) agrees with the one obtained from independent samples of this
+law. The upper tail in \eqref{eq:large} is exponentially small in
+\(nz^k\), in sharp contrast to the power tail for independent samples.
+Theorem~\ref{th:density} gives uniform upper and positive lower
+bounds on the density of \(n^{1/k}M_n\) on each compact subinterval of
+\((0,\infty)\). Corollary~\ref{co:asmin} gives its almost sure envelopes,
+including \(\limsup nM_n^k/\log\log n=1\). Uniqueness of the subsequential
+limits in distribution on the scale \(n^{-1/k}\) remains open here.
+
+\begin{theorem}[Independence of the entire large-spacing history]
+\label{th:ind}
+Assume \eqref{eq:reg}. Let \(h_n>0\) satisfy \(nh_n\to\infty\).
+For each \(n\), let \(\mathcal A_n\) be the sigma field of the
+intervals of length \(>h_n\), including their locations, at every
+integer step of the embedded chain. For any real random variables
+\(V_n\) measurable with respect to \(\mathcal A_n\), with
+\(|V_n|\le1\), and every bounded continuous functional \(\Phi\)
+of the fluctuations in Theorem~\ref{th:clt},
+\begin{equation}\label{eq:ind}
+ \EE[V_n\Phi]-\EE[V_n]\EE[\Phi]\longrightarrow0 .
+\end{equation}
+This holds also for the process version \eqref{eq:detlimit} on
+any bounded time interval.
+\end{theorem}
+
+In particular the Gaussian field is independent in the limit of the
+Poisson process in Theorem~\ref{th:poi}, and of every subsequential
+limit of the rescaled maximum in Theorem~\ref{th:min}. In Theorem~\ref{th:ind}, \(nh_n\) may diverge arbitrarily slowly.
+
+\begin{theorem}[The smallest spacings]\label{th:small}
+Assume \eqref{eq:reg}. Let \(b(I)\) be the step at which \(I\) was
+born, with the initial intervals assigned step zero, and put
+\(f(0)=\lim_{x\downarrow0} f(x)\in(0,\infty)\). On
+\([0,1]^2\times[0,\infty)\),
+\[
+ \sum_{I\in\cI_n}\delta_{(b(I)/n,\,l(I),\,n^2|I|)}
+ \ \law\
+ \operatorname{PPP}\big(2s f(0)\dd s\dd u\dd w\big)
+\]
+in the vague topology. In particular \(n^2\min_{I\in\cI_n}|I|\)
+converges to an exponential variable of rate \(f(0)\).
+In every joint subsequential limit with the Gaussian fluctuations
+and any \(V_n\) of Theorem~\ref{th:ind}, the three limits are
+mutually independent.
+\end{theorem}
+
+Thus for max-\(k\) the two extreme point processes and the Gaussian
+fluctuations have a joint limit with independent components. The
+shortest intervals have a later birth bias, with limiting birth
+fraction of density \(2s\) on \((0,1)\).
+
+\subsection*{Previous work and proof strategy}
+
+Maillard and Paquette proved the almost sure limit under continuity of
+\(\Psi\) and a power lower bound on \(\tau\) \cite[Theorem~1.1]{MP}.
+Their proof uses contraction of the deterministic equation in \(E\).
+As they emphasize on p.~5, the absolute value in this norm makes
+the stochastic perturbation difficult to estimate. To see the size
+of the difficulty, each cut adds a nonnegative function of norm
+\(1/n\) to the size-biased distribution at scale \(n\). Summing
+these norms for \(n\) cuts gives a bound of order one.
+
+We leave the length scale fixed during the evolution. On each time
+interval \([a,2a]\) we subtract the entire martingale increment before
+applying contraction. The cost involves the accumulated noise multiplied
+by a local slope of \(\Psi\). For max-\(k\) it is the scarcity of large
+intervals that makes this integrable. For min-\(k\) it is the smallness
+of the slope itself. A second use of the same estimate gives a Gaussian
+limit with an explicit downward jump evolution for the covariance.
+
+The spatial result of Maillard and Paquette \cite[Proposition~2.8]{MP2}
+supplies the distribution of the intervals present at a time of order
+\(n/\log n\) in the proof of Theorem~\ref{th:poi}. We then compare only
+the cuts that can still affect an extreme spacing with two Poisson
+processes whose cumulative intensities agree to the required precision.
+For Theorem~\ref{th:min}, the total length above a level controls the
+waiting time until the next cut above that level.
+
+For Kakutani's rule, Liu \cite[Theorem~3.4 and the ensuing remarks]{Liu}
+discusses rates and the questions in \cite{MP}. A terminal partition
+obtained by splitting \emph{all} intervals above a prescribed cutoff
+is independent of the order of those splits. At a prescribed number of
+cuts, the spacing law depends on the choice rule, as the two explicit
+densities following Theorem~\ref{th:lln} illustrate.
+Daly and Wade \cite{DW} give quantitative extreme spacing results for
+Kakutani's rule. Its choice law is a point mass at one and lies outside
+the hypotheses of Theorems~\ref{th:clt}--\ref{th:small}.
+
+\section{A joint limit for the spacing and selection distributions}
+\label{sec:law}
+
+Let cuts arrive according to a rate-one Poisson process \(N\), independently
+of the choices. We use \(s\) for physical time and \(t=s/n\) for the time
+in a rescaled process. Let \(D_s(z)\) be the size-biased distribution
+of the unscaled intervals at physical time \(s\), and set
+\[
+ D^n_t(x)=D_{nt}(x/n),\qquad H^n_t(x)=\Psi(D^n_t(x)).
+\]
+The second function is the conditional distribution function of \(n\)
+times the length to be cut next. Left limits in time are understood
+when taking compensators. Both fields are nondecreasing in each argument.
+
+For a parent of rescaled length \(l\) and a split fraction \(v\), put
+\begin{align}
+ g_x(l,v)&=vl\ind_{\{vl\le x\}}+(1-v)l\ind_{\{(1-v)l\le x\}}
+                 -l\ind_{\{l\le x\}},\label{eq:g}\\
+ j_x(l,v)&=\ind_{\{vl\le x\}}+\ind_{\{(1-v)l\le x\}}
+                 -\ind_{\{l\le x\}} .\label{eq:j}
+\end{align}
+The increments of \(D^n\) are \(g/n\). We have \(0\le g_x\le 2x\)
+and \(0\le j_x\le2\). Averaging \(g_x\) over \(v\) gives
+\((x^2/l)\ind_{\{l>x\}}\). Hence
+\begin{equation}\label{eq:sem}
+ D^n_t(x)=D^n_0(x)+\int_0^t \cL H^n_s(x)\dd s+n^{-1/2}B^n_t(x),
+\end{equation}
+where \(B^n\) is a martingale in each coordinate and
+\begin{equation}\label{eq:L}
+ \cL h(x)=x^2\int_{(x,\infty)}\frac{dh(y)}y
+       =-x h(x)+x^2\int_x^\infty\frac{h(y)}{y^2}\dd y .
+\end{equation}
+The last expression defines the operator also for signed bounded functions.
+For a distribution function \(h\), \(0\le\cL h(x)\le x\).
+
+The distinction between \(D^n\) and \(H^n\) is essential. When \(\Psi\)
+has a jump, convergence of \(D^n\) alone need not identify the selection
+distribution. The next estimate controls the upper tail of the latter
+with no regularity condition on the choice law.
+
+\begin{lemma}[Excess length]\label{le:excess}
+For a physical threshold \(z>0\) define
+\[
+ V_s(z)=\sum_{I}(|I|-z/2)_+,\qquad
+ Q_s(z)=\sum_{|I|>z}|I|=1-D_s(z),
+\]
+where the sums use the partition at time \(s\).
+A cut decreases \(V_s(z)\) by at most \(z/2\). Its conditional expected
+decrease is at least \(z\tau(Q_s(z))/4\).
+On an event of probability one, every subsequential almost everywhere
+limit \(h(t,x)\) of \(H^n_t(x)\) satisfies
+\begin{equation}\label{eq:boundh}
+ 1-h(t,x)\le \frac4{tx}
+ \quad\text{for almost every }(t,x)\in(0,\infty)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a parent of length \(w>z\), the expected decrease equals
+\(z/2-z^2/(4w)\), by integrating the two daughter excesses.
+The decrease is always in \([0,z/2]\) and the conditional probability
+of a parent longer than \(z\) is \(\tau(Q_s(z))\).
+
+For fixed \(x\), take \(z=x/n\) in the rescaled process. The compensated
+sum of decreases over \(0\le t\le T\) has jumps bounded by \(x/(2n)\)
+and predictable quadratic variation at most \(Tx^2/(4n)\). Its maximal
+fourth moment is \(O_{x,T}(n^{-2})\), by the martingale fourth moment
+inequality, or by bounding its optional quadratic variation by
+\(x^2 N_{nT}/(4n^2)\). The same argument with \(2x/n\) applies to
+\(B^n/\sqrt n\) in \eqref{eq:sem}. By Borel--Cantelli and Fubini both
+errors tend to zero, uniformly over bounded time intervals, for
+almost every \(x\), on a single event of probability one. Since the
+total decrease is at most one,
+\[
+ \frac x4\int_0^t(1-H^n_s(x))\dd s\le 1+o(1).
+\]
+Monotonicity in \(s\) gives \eqref{eq:boundh}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:lln}]
+Work on the event in the lemma. On compact rectangles we may extract
+a subsequence from any sequence of scales along which \(D^n,H^n\)
+converge almost everywhere to separately nondecreasing functions \(D,h\).
+Indeed, extract on rational grids and bracket by lower and upper corners.
+For a bounded monotone function the integrals of the grid differences
+are \(O(1/m)\) on an \(m\)-by-\(m\) grid, by telescoping in both directions.
+Use a diagonal extraction on increasing rectangles.
+
+The second expression in \eqref{eq:L} and dominated convergence give,
+for almost every \(x\), uniformly on bounded time intervals,
+\begin{equation}\label{eq:fluid}
+ D(t,x)=\int_0^t \cL h(s,\cdot)(x)\dd s,\qquad
+ \Psi(D(t,x)-)\le h(t,x)\le\Psi(D(t,x))
+\end{equation}
+with the inequalities holding almost everywhere. Here \(D^n_0(x)\)
+vanishes for large \(n\), and we have taken the continuous version
+in \(t\). Use the value zero for \(\Psi(0-)\).
+
+We prove uniqueness before identifying the value at a jump. Take two
+limit pairs and write \(u=D_1-D_2\), \(w=h_1-h_2\). Wherever \(u\ne0\),
+the signs of \(u\) and \(w\) agree if \(w\ne0\), by the inequalities
+in \eqref{eq:fluid}. At \(u=0\) its time derivative vanishes almost
+everywhere on that set. Thus at almost every \((t,x)\),
+\[
+ \dt |u(t,x)|\le -x|w(t,x)|+
+          x^2\int_x^\infty |w(t,y)|\,\frac{dy}{y^2}.
+\]
+Indeed, on the zero set we can use \(\sgn(w)\) as the multiplier
+of \(\dt u=0\). For \(0<\eta<R\) this gives
+\[
+ \frac{d}{dt}\int_\eta^R |u(t,x)|\frac{dx}{x^2}
+ \le R\int_R^\infty |w(t,y)|\frac{dy}{y^2}
+ \le \min\{1,4/(tR)\}.
+\]
+The terms over \([\eta,R]\) have canceled up to a nonpositive boundary
+term. Integrate from zero and send \(R\) to infinity. The right-hand
+integral tends to zero by dominated convergence, so \(u=0\).
+This also compares limits from different initial configurations and
+sample paths.
+
+To identify \(h\), fix a jump level \(a\) of \(\Psi\). For almost every
+\(x\), \(\dt D(t,x)=0\) for almost every \(t\) with \(D(t,x)=a\).
+At such points \(\cL h(t,\cdot)(x)=0\). By monotonicity in \(x\)
+and \eqref{eq:boundh}, the second expression in \eqref{eq:L} then forces
+\(h(t,x)=1\), so \(\Psi(a)=1\). There are at most countably many jump
+levels. This proves \(h=\Psi(D)\) almost everywhere.
+
+For every \(c>0\), the pair \(D(ct,x/c),h(ct,x/c)\) solves the same
+system with the same bounds. By uniqueness we have \(D(t,x)=F(tx)\),
+where \(F(x)=D(1,x)\). These identities first hold in local \(L^1\)
+in \(x\) for every \(t\), by time continuity in \eqref{eq:fluid}.
+Since \(D(\cdot,x)\) is locally Lipschitz with constant \(x\) for
+almost every \(x\), Fubini gives a Lipschitz version of \(F\) with
+\(F(0)=0\). With \(H=\Psi(F)\), \eqref{eq:fluid} now gives
+\[
+ F'(x)=x\int_{(x,\infty)}y^{-1}\dd H(y)
+ \quad\text{for almost every }x>0 .
+\]
+We have \(H(0+)=0\) and \(H(\infty)=1\) by \eqref{eq:boundh}. Tonelli's
+theorem gives \(\int f=1\) for the density in \eqref{eq:profile}.
+Also \(F(\infty)\ge b\), while \(F'=0\) almost everywhere on
+\(\{F>b\}\). Continuity gives \(F(\infty)=b\).
+
+Every subsequence has the same limit. Monotonicity and continuity of
+\(F(tx)\) upgrade convergence of \(D^n\) to local uniform convergence
+in \((t,x)\), including the axes. The time of the \((n-r)\)-th
+cut divided by \(n\) tends almost surely to one, so \(F_n\to F\)
+locally uniformly. Since \(\norm{F_n}=\norm F=1\), convergence in \(E\)
+follows by integrating the minimum. Finally,
+\[
+ G_n(x)=F_n(x)/x+\int_0^x F_n(y)\frac{dy}{y^2}\qquad(x>0).
+\]
+This passes to the limit. Monotonicity and continuity of \(G\), with
+\(G(0)=0\) and \(G(\infty)=1\), give uniform convergence on the whole
+half-line. Local convergence of \(F_n\) and the identity \(F(\infty)=b\)
+give the asserted weak convergence on the compactified half-line.
+
+We identify the escaped mass on each sample path. Fix a rational
+\(z>0\) smaller than the shortest initial length. By the decrement
+estimate of Lemma~\ref{le:excess}, the expected number of cuts of parents
+longer than \(z\) is at most \(4/z\), by summing up to any finite step
+and then increasing the horizon. The list of intervals longer than
+\(z\) therefore stabilizes almost surely. At every step with \(D(z)<b\)
+the probability of another such cut is \(1-\Psi(D(z))>0\) per trial
+and remains unchanged until it occurs. Applying this fact at the
+countably many steps gives \(D_\infty(z)\ge b\) for the eventual value.
+Starting at zero, \(D(z)\) increases at any one step by at most \(2z\)
+and stops changing as soon as it reaches or exceeds \(b\). Hence
+\[
+ b\le D_\infty(z)\le b+2z .
+\]
+The final list above \(z\) consists exactly of the permanent intervals
+longer than \(z\), since cutting a shorter interval cannot create one.
+Letting rational \(z\downarrow0\) gives total permanent
+length \(1-b\). In \(\cI_n\) the permanent length increases to this
+total. Its contribution on \(n|I|\le R\) is at most the total length
+of all permanent intervals of length at most \(R/n\), which tends to
+zero for each fixed \(R\). The other intervals thus give local convergence
+to \(dF\) and have total mass tending to \(b\), proving weak convergence
+on the finite half-line.
+\end{proof}
+
+For the deterministic rank \(b\) in the example, the function
+\(F(x)=\min\{x^2/(4b),b\}\) and \(H(x)=\ind_{\{x\ge 2b\}}\)
+give a pair \(F(tx),H(tx)\) satisfying \eqref{eq:fluid} and
+\eqref{eq:boundh}. Uniqueness proves the formula. For the uniform
+choice the differential equation \(f'=-f\) and \(\int f=1\) give
+the stated exponential law.
+
+\section{Moments of the length above a threshold}
+\label{sec:tail}
+
+From here through Section~\ref{sec:ind} assume \eqref{eq:reg}.
+The letter \(C\), with or without subscripts, can denote different
+finite positive constants at each occurrence.
+
+\begin{lemma}\label{le:moment}
+For any \(q>0\), uniformly in the starting partition, \(s>0\) and \(z>0\),
+\begin{equation}\label{eq:moment}
+ \EE Q_s(z)^q\le
+ \begin{cases}
+ C_q(1+sz)^{-q/(p-1)},&p>1,\\
+ C_{q,m}(1+sz)^{-m}\quad\text{for every }m>0,&p=1 .
+ \end{cases}
+\end{equation}
+The bounds hold also after a deterministic integer number \(s\)
+of cuts, and for \(Q_s(z)\) replaced by \(1-F(sz)\).
+\end{lemma}
+
+\begin{proof}
+Put \(V=V_s(z)\). We have \(Q_s(z)/2\le V\le Q_s(z/2)\).
+For \(a\ge1\) the decrease of \(V^a\) at a cut of decrement \(\Delta\)
+in \(V\) is at least \(V^{a-1}\Delta\).
+Apply Lemma~\ref{le:excess} between \(s/2\) and \(s\), using monotonicity
+of \(Q\). This gives
+\begin{equation}\label{eq:rec}
+ \EE Q_s(z)^{a+p-1}\le \frac{C_a}{sz}\,\EE Q_{s/2}(z/2)^a.
+\end{equation}
+For \(p=1\) iterate with \(a=1\) as many times as needed, then use
+\(0\le Q\le1\) and Jensen's inequality.
+
+For \(p>1\) write \(B(s,z)=\EE Q_s(z)^p\). With \(a=1\),
+\[
+ B(s,z)\le \frac{C}{sz} B(s/2,z/2)^{1/p}.
+\]
+Iteration gives \(B(s,z)\le C'(sz)^{-p/(p-1)}\), because
+\(\sum_{j\ge0} j p^{-j}<\infty\). This proves the claim for \(q\le p\).
+For \(q>p\) use \eqref{eq:rec} to reduce \(q\) by \(p-1\) at each step.
+To obtain the deterministic version, the event \(N_{s/2}\le s\) has
+probability at least \(1/2\) and is independent of the embedded chain.
+On this event the tail after \(s\) cuts is no larger than the tail
+at time \(s/2\). The assertion for \(F\) follows by taking a limit
+at fixed \(sz\) in Theorem~\ref{th:lln}.
+\end{proof}
+
+\section{Noise estimates and the weighted contraction}
+\label{sec:noise}
+
+\subsection{Measurable versions of the empirical fields}\label{sec:interp}
+
+Fix \(T<\infty\). We use the joint topology of \(C([0,T],E)\) and
+locally uniform convergence on \([0,T]\times[0,\infty)\) for the
+size-biased field, and \(C([0,T]\times[0,\infty])\) for the ordinary
+field. In the first space the two representatives agree almost
+everywhere in \(x\) at each time. This is a closed condition in the
+product by restriction to \([\eps,R]\). Both spaces are separable.
+Random jump locations in the empirical distributions call for a
+measurable realization of convergence in these topologies. Smoothing
+must also respect the weight \(dx/x^2\) at zero.
+
+At time \(i/n\) use the partition after \((i-r)_+\) cuts, scaling
+all lengths by \(n\). For \(n\ge2\) replace each atom of rescaled
+length \(u\) by the uniform probability measure \(\rho_u\) centered at
+\(u\) of half-width \(n^{-2}u\), reduced if necessary to one quarter
+of the distance to the nearest distinct length. Use the measures
+\(d\rho_u(y)/n\) and \(y\,d\rho_u(y)/n\) for the ordinary and size-biased
+distribution functions. Interpolate the sums linearly between successive
+time nodes, then subtract \(tG(tx)\) and \(F(tx)\), respectively, and
+multiply by \(\sqrt n\). The centering and scaling here agree with
+\eqref{eq:detlimit}. These are Borel random elements by evaluation on
+countable dense grids and integration for the \(E\) norms.
+
+Distinct lengths have disjoint smoothing intervals. Almost surely
+a new daughter never ties any existing length or its sibling, so the
+multiplicity of any atom is at most \(r\). At each time node the
+unscaled uniform errors are at most \(r/n\) for ordinary counts on
+the entire half-line and \(2rR/n\) for size-biased counts on \([0,R]\).
+For the latter field the \(E\) error per atom is at most \(2n^{-3}\),
+since
+\[
+ \norm{u\ind_{[u,\infty)}-y\ind_{[y,\infty)}}=
+        \frac{2|u-y|}{\max(u,y)} .
+\]
+There are at most \(r+\lceil nT\rceil\) atoms per node. A single cut
+changes the original fields in these three norms by at most \(2/n\),
+\(2R/n\) and \(1/n\), respectively, by \eqref{eq:g}--\eqref{eq:j}
+and direct integration. Thus in all three norms, uniformly in
+\(0\le t\le T\), the interpolation error relative to the fields
+at step \((\lfloor nt\rfloor-r)_+\) after centering and multiplication
+by \(\sqrt n\) is \(O_{T,R,r}(n^{-1/2})\).
+
+For the empirical fields on the Poisson clock use the same construction
+at time \(i/n\) with the partition after \(N_i\) cuts. There are now
+\(O_{\PP}(n)\) atoms per node uniformly on the time horizon. The largest
+number of cuts in any of the \(\lceil nT\rceil\) unit intervals of
+physical time is \(O_{\PP}(\log n)\) by the exponential moment of a
+Poisson variable and a union bound. The resulting errors in the three
+norms after scaling are \(O_{\PP}(n^{-1/2}\log n)\). Thus we may work
+with the original fields in all identities and estimates, and use these
+interpolations for convergence in law. Supremum norms of the original
+differences are measurable by right continuity.
+
+\subsection{A contraction for the perturbed equation}
+
+For \(a(x)\ge0\) bounded write \(K_a u=\cL(au)\), using the final
+formula in \eqref{eq:L}. For every \(u\) for which the right side is
+finite,
+\begin{equation}\label{eq:domain}
+ \norm{K_a u}\le 2\int_0^\infty a(x)|u(x)|\frac{dx}{x}.
+\end{equation}
+The signed integral of \(K_a u\) against \(dx/x^2\) is zero.
+On the subspace of functions supported in \((0,R]\), \(K_a\) is a
+bounded operator into the same subspace, of norm at most
+\(2R\|a\|_\infty\).
+
+\begin{lemma}[Pathwise contraction with an additive perturbation]
+\label{le:con}
+Suppose \(a_s\) is bounded, nonnegative and measurable in time and
+space on \([u,v]\times(0,\infty)\). If
+\[
+ X_t=X_u+L_t+\int_u^t K_{a_s}X_s\dd s,\qquad L_u=0 ,
+\]
+with the integrals in \eqref{eq:domain} integrable in time for both
+\(X,L\), then
+\begin{equation}\label{eq:con}
+ \sup_{u\le t\le v}\norm{X_t}\le \norm{X_u}
+ +\sup_{u\le t\le v}\norm{L_t}
+ +2\int_u^v\int_0^\infty a_s(x)|L_s(x)|\frac{dx}{x}\dd s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The function \(Y=X-L\) is absolutely continuous in time with
+\(\dot Y=K_aY+K_aL\). In the derivative of \(\norm Y\), the diagonal
+term contributes \(-\int a|Y|\,dx/x\), while the integral term
+contributes at most its opposite. This follows by Fubini as in
+\eqref{eq:domain}, using the scalar chain rule at almost every \(x\).
+Integrate the remaining term \(\norm{K_aL}\) and add \(L\) back.
+\end{proof}
+
+Set
+\[
+ X^n_t(x)=\sqrt n\,(D^n_t(x)-F(tx)),\quad
+ a^n_t(x)=\int_0^1\psi\big((1-v)F(tx)+vD^n_t(x)\big)\dd v .
+\]
+Subtracting the deterministic equation gives exactly
+\begin{equation}\label{eq:X}
+ X^n_t=X^n_0+B^n_t+\int_0^t K_{a^n_s}X^n_s\dd s .
+\end{equation}
+Here \(\norm{X^n_0}=r/\sqrt n\). At the two ends of the half-line
+the integrability needed in Lemma~\ref{le:con} is easy to check for
+each fixed \(n\) away from time zero. Near zero \(D^n\) vanishes
+below the smallest rescaled gap up to the time horizon, and
+\(F(x)=O(x^2)\) since \(f'=-\psi(F)f\) with bounded coefficient.
+Above \(n\), \(D^n=1\) and \(B^n=0\). The deterministic tail there
+is controlled by Lemma~\ref{le:moment}.
+
+\begin{proposition}[A bound on each time interval]\label{pr:block}
+For every \(u>0\) with \(nu\ge1\), let \(L_t=B^n_t-B^n_u\) on
+\([u,2u]\). Put
+\[
+ \mathcal R_u(L)=\sup_{u\le t\le2u}\norm{L_t}
+    +2\int_u^{2u}\int_0^\infty a^n_t(x)|L_t(x)|\frac{dx}{x}\dd t .
+\]
+Then
+\begin{equation}\label{eq:block}
+ \pnorm{\mathcal R_u(L)}2\le C\sqrt u,\qquad
+ \pnorm{\mathcal R_u(\ind_{\{x>R\}}L)}2
+       \le C\sqrt u\,(uR)^{-1/2}\quad(uR\ge1).
+\end{equation}
+In particular, for every \(T>0\),
+\begin{equation}\label{eq:global}
+ \pnorm{\sup_{t\le T}\norm{X^n_t}}2
+      \le C(\sqrt T+n^{-1/2}).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write \(L^*(x)=\sup_{u\le t\le2u}|L_t(x)|\).
+All jumps of \(D^n(x)\) are nonnegative and bounded by \(2x/n\).
+Consequently the optional quadratic variation satisfies
+\begin{equation}\label{eq:jump}
+ [L(x)]_{2u}\le 2x(D^n_{2u}(x)-D^n_u(x))
+                  \le 2x Q_{nu}(x/n).
+\end{equation}
+We need a better estimate at small \(x\). For a partition with \(m\)
+intervals, a particular interval of length \(w\) is chosen with
+probability at most \(\|\psi\|_\infty w\), including in a tie.
+Using the formula for the average of \(g\), we find
+\[
+ \cL H^n_t(x)\le \|\psi\|_\infty x^2 (r+N_{nt})/n.
+\]
+Thus \(\EE(D^n_{2u}(x)-D^n_u(x))\le C(ux)^2\).
+By the martingale maximal and Burkholder--Davis--Gundy inequalities,
+\begin{align}
+ \pnorm{L^*(x)}2&\le C\sqrt{x}\min\{ux,1\},\label{eq:low}\\
+ \pnorm{L^*(x)}4&\le C\sqrt x\,(\EE Q_{nu}(x/n)^2)^{1/4}.
+ \label{eq:high}
+\end{align}
+When \(p=1\), Lemma~\ref{le:moment} makes the last factor
+\(O((1+ux)^{-1})\). When \(p>1\),
+\[
+ \sup_{u\le t\le 2u}a^n_t(x)
+ \le C\{Q_{nu}(x/n)^{p-1}+(1-F(ux))^{p-1}\}.
+\]
+Its \(L^4(\PP)\) norm is \(O((1+ux)^{-1})\), again by
+Lemma~\ref{le:moment}. In both cases
+\begin{equation}\label{eq:prod}
+ \pnorm{\sup_{u\le t\le 2u} a^n_t(x)|L_t(x)|}2
+ \le C\sqrt x\,\min\{ux,(ux)^{-1}\}.
+\end{equation}
+Integrate \eqref{eq:low} against \(dx/x^2\) and \eqref{eq:prod}
+against \(u\,dx/x\), using Minkowski's inequality. The substitution
+\(y=ux\) gives \eqref{eq:block}, including the restricted estimate.
+
+For \(t\le 2/n\) use \(\norm{D^n_t}=(r+N_{nt})/n\) and
+\(\norm{F(t\,\cdot)}=t\). For larger \(T\) partition backwards from
+\(T\) into intervals \([u,2u]\) until the earliest \(u\) lies in
+\([1/n,2/n)\). Apply \eqref{eq:con} and sum a geometric series in
+\(\sqrt u\). This proves \eqref{eq:global}.
+\end{proof}
+
+\section{The Gaussian evolution}
+\label{sec:gaussian}
+
+Define
+\[
+ C^n_t(x)=n^{-1}\sum_{I\text{ at time }nt}\ind_{\{n|I|\le x\}},\qquad
+ Y^n_t(x)=\sqrt n\,(C^n_t(x)-tG(tx)).
+\]
+Let \(J^n\) be the compensated martingale with jumps \(j_x/\sqrt n\)
+and let \(\beta^n_t=(N_{nt}-nt)/\sqrt n\).
+We first establish a joint invariance principle for \(B^n,J^n,\beta^n\).
+
+For \(s>0\) let \(\nu_s\) be the probability distribution with
+distribution function \(l\mapsto\Psi(F(sl))\).
+Write \(\mathcal W\) for centered Gaussian white noise with control
+measure \(ds\,\nu_s(dl)\,dv\), where \(s,l>0\) and \(0<v<1\).
+In particular, integrating two square-integrable deterministic functions
+against this noise gives Gaussian variables with covariance equal
+to their inner product in the control measure. Define
+\begin{equation}\label{eq:white}
+ (B_t(x),J_t(x),\beta_t)
+   =\int_{0<s\le t}(g_x(l,v),j_x(l,v),1)\,\mathcal W(ds,dl,dv).
+\end{equation}
+The last coordinate is a standard Brownian motion. The first belongs
+to \(E\), as will follow from the estimates below.
+
+\begin{lemma}[Joint martingale convergence]\label{le:mart}
+On each \([0,T]\) the triple \((B^n,J^n,\beta^n)\) converges in law to
+\((B,J,\beta)\) locally uniformly in time and space after interpolation.
+Jointly, the original \(B^n\) converges in the Skorokhod space
+\(D([0,T],E)\) to the continuous \(E\)-valued version of \(B\).
+\end{lemma}
+
+\begin{proof}
+For a finite set of spatial coordinates all jump magnitudes are
+\(O(n^{-1/2})\). The predictable covariance of two coordinates is
+the integral in time and \(v\) of the product of their jump functions
+from \eqref{eq:white}, with the length sampled from \(dH^n_s\).
+For \(s>0\) these distributions converge almost surely to \(\nu_s\)
+by Theorem~\ref{th:lln} and continuity of \(\Psi\). The only possible
+discontinuities in the bounded integrands occur at a parent or
+daughter length equal to a specified coordinate. These have measure
+zero under \(\nu_s(dl)\,dv\). Dominated convergence gives the limiting
+covariances.
+
+For clarity, the characteristic function argument works also for
+the time-dependent covariance here. For any linear combination of
+observations at finitely many times, let \(h\) be the corresponding
+linear combination of the jump functions, with the time indicators
+included. Its compensated integral has jumps \(h/\sqrt n\).
+In the exponential martingale the compensating exponent is
+\[
+ n\int\big(e^{ih/\sqrt n}-1-ih/\sqrt n\big)
+               \dd s\,dH^n_{s-}(l)\dd v.
+\]
+It is uniformly bounded and tends in probability to
+\(-\tfrac12\int h^2\dd s\,\nu_s(dl)\dd v\).
+The exponential martingale has expectation one by boundedness,
+giving precisely the finite-dimensional limit in \eqref{eq:white}.
+For one coordinate on a time interval of length \(a\), the fourth
+moment of the maximal martingale increment is at most
+\(C(a^2+a/n)\), by the optional quadratic variation bound using the
+Poisson count. Dividing the time axis into intervals of length \(a\)
+and taking a union bound proves tightness with continuous limits
+for any finite set of coordinates.
+
+To prove spatial tightness we give a uniform estimate also for
+intervals far from the origin. We shall use
+\begin{align}
+ \pnorm{\sup_{t\le T,\,x\le1}(|B^n_t(x)|+|J^n_t(x)|)}2&\le C_T,
+ \label{eq:localnoise}\\
+ \pnorm{\sup_{t\le T,\,R\le x\le2R}|B^n_t(x)|/R}2&\le C_T R^{-1/2}
+ \qquad(1\le R\le n).
+ \label{eq:farnoise}
+\end{align}
+
+We record two elementary count estimates. For an increasing counting
+process \(A\) with jumps at most two and continuous compensator
+\(\widehat A\), both starting at zero, its terminal values satisfy
+for integers \(m\ge2\)
+\begin{equation}\label{eq:count}
+ \pnorm{\widehat A}m\le m\pnorm A m,\qquad
+ \EE A^m\le C_m(\EE\widehat A^m+\EE\widehat A).
+\end{equation}
+Indeed \(\EE\widehat A^m=m\EE\int\widehat A^{m-1}\dd A\);
+apply Hölder's inequality. Conversely, summing the increments
+of \(A^m\) and compensating gives a bound by
+\(C_m\EE\int(1+A_-^{m-1})\dd\widehat A\), which gives the second
+inequality by Young's inequality. All counts below are bounded
+by a constant times \(1+N_{nT}\).
+
+Use either the interval \([0,1]\) with \(R=1\) or \([R,2R]\) with
+\(1\le R\le n\), writing \(b'=n/R\). For a subinterval \(I=(x,y]\)
+of width \(R\delta\), \(0<\delta\le1\), let \(A_I\) count daughter
+births in \(I\) on the rescaled length axis up to time \(T\).
+We claim \(\|\widehat A_I\|_{L^m(\PP)}\le C_{m,T} b'\delta\).
+On \([0,1]\), given a parent of physical length \(w\), the expected
+contribution is at most \(2\delta/(nw)\), and that parent is
+selected with probability at most \(\|\psi\|_\infty w\).
+Thus \(\widehat A_I\le C_T\delta(r+N_{nT})\).
+
+On \([R,2R]\), a birth in \(I\) requires a parent of length \(>R/n\).
+Let \(D_R\) count such cuts up to time \(T\). From any state the
+conditional expected remaining count is at most \(4n/R\) by the
+decrement estimate in Lemma~\ref{le:excess}, summing only over these
+cuts. Applying this bound after each block of \(\lceil8n/R\rceil\)
+such cuts gives a geometric tail in blocks and hence
+\(\pnorm{D_R}m\le C_m b'\).
+The expected number of births in \(I\) at such a cut is at most
+\(2\delta\). Therefore \(\widehat A_I\le2\delta\widehat D_R\),
+which proves the claim by \eqref{eq:count}. In either case
+\begin{equation}\label{eq:birth}
+ \EE A_I^m\le C_{m,T}\{(b'\delta)^m+b'\delta\}.
+\end{equation}
+
+Use the rescaled martingale \(P^n=B^n/\sqrt R\), and also \(P^n=J^n\)
+on \([0,1]\). For spatial increments set aside the compensated deaths
+of the \(r\) initial intervals. Their total contribution to any
+increment in the interval under consideration is bounded by
+\(2(r+\widehat D_{\rm init})/\sqrt{b'}\), where \(D_{\rm init}\)
+counts their deaths and is bounded by \(r\).
+Every other death in \(I\) requires an earlier birth there. Thus for
+the remaining martingale \(\widetilde P^n\), the optional quadratic
+variation of a spatial difference is bounded by \(C A_I/b'\), since
+each birth or death contributes at most \(2/\sqrt{b'}\) at its jump.
+By \eqref{eq:birth} and the fourth moment inequality,
+\begin{equation}\label{eq:spatial}
+ \EE\sup_{t\le T}|\widetilde P^n_t(y)-\widetilde P^n_t(x)|^4
+ \le C_T(\delta^2+\delta/b').
+\end{equation}
+
+Use dyadic grids of relative mesh \(\delta=2^{-m}\ge1/b'\).
+The \(L^4\) norm of the largest adjacent increment, uniformly in
+time, is at most \(C_T\delta^{1/4}\) by summing the fourth moments.
+Summing from any fixed grid to the last such grid bounds the
+oscillations between their grid points by the corresponding geometric
+series, using successive left dyadic approximations.
+Within a last-grid interval \(I\) the oscillation is bounded by
+\(C(A_I+\widehat A_I+\widehat D_I)/\sqrt{b'}\), where \(D_I\le A_I\)
+counts the noninitial deaths in \(I\). By \eqref{eq:count} and
+\eqref{eq:birth}, the \(L^4\) norm of the maximum of these bounds
+is \(O_T((b')^{-1/4})\), summing over at most \(b'\) intervals.
+These bounds and \eqref{eq:count} for \(D_{\rm init}\) control all
+spatial increments. The value at the left endpoint is either zero
+or \(B^n(R)/\sqrt R\), which is bounded in maximal \(L^2\) norm by
+\eqref{eq:jump} applied from zero. This proves \eqref{eq:localnoise}
+and \eqref{eq:farnoise}. For \(J^n\) on any fixed \([R,2R]\),
+\(R\ge1\), the same argument applies to \(\sqrt R J^n\), whose
+individual spatial contributions are bounded by \(1/\sqrt{b'}\).
+As \(b'\to\infty\) for fixed \(R\), the grid bounds prove spatial
+equicontinuity in probability on compact sets. Together with the
+finite-grid time bounds they prove joint local convergence. Explicitly,
+interpolate on deterministic rectangular grids, bilinearly in \(t,x\)
+and linearly in \(t\) for the clock. On each compact rectangle the
+interpolation error is bounded by the sum of the two moduli at the
+mesh size. The preceding bounds allow a diagonal choice of meshes
+tending to zero for which this error is \(o_{\PP}(1)\) on every
+compact set. All the moduli can be bounded using countable grids
+by right continuity (with the endpoints included).
+
+Finally \eqref{eq:jump} applied from zero and the drift estimate
+preceding \eqref{eq:low} give, for all sufficiently large \(n\),
+\[
+ \pnorm{\sup_{t\le T}|B^n_t(x)|}2\le C_T\sqrt x\min\{x,1\}.
+\]
+This bound is integrable against \(dx/x^2\). Keep the original
+\(B^n\) as a separate coordinate in \(D([0,T],E)\). It has finitely
+many jumps on a bounded time interval, with an absolutely continuous
+compensator in \(E\) since \(\norm{g_\cdot(l,v)}=1\).
+On \([\eps,R]\) the local interpolation approximates this coordinate
+uniformly in time in \(E\), in probability. Outside that interval the
+displayed estimate and Minkowski's inequality bound the expected
+supremum of its \(E\) norm by \(C_T(\sqrt\eps+R^{-1/2})\).
+The same bound holds for the limiting continuous field by truncation
+and Fatou's lemma. Thus the truncated limits converge in mean in
+\(C([0,T],E)\), and approximation proves the claimed joint convergence.
+\end{proof}
+
+\subsection{The downward jump evolution and its covariance}
+
+Set \(a_t(x)=\psi(F(tx))\). For \(s\le t\) let \(U(t,s)\) propagate
+\(\dot u=K_{a_t}u\) from time \(s\) to \(t\) on \(E\).
+For data supported in \((0,R]\) the operator is bounded there and
+successive integration gives existence and uniqueness. The solution
+is supported in \((0,R]\), agrees with the solution on any larger
+interval and is contractive by Lemma~\ref{le:con}. Density extends
+\(U(t,s)\) uniquely as a strongly continuous family of contractions
+on \(E\). In the measure coordinates \(u(x)\,dx/x^2\), the dynamics
+move mass at \(x\) to a uniform point of \((0,x)\) at rate \(x a_t(x)\).
+In particular mass is preserved.
+
+For \(h\in L^\infty(0,\infty)\) put
+\(\langle h,u\rangle=\int h(x)u(x)\,dx/x^2\).
+The Gaussian field \(X\) used below has the following joint
+specification with \eqref{eq:white}:
+\begin{equation}\label{eq:cov}
+ \langle h,X_t\rangle
+ =\int_{0<s\le t}
+   \langle h,U(t,s)g_{\cdot}(l,v)\rangle\,\mathcal W(ds,dl,dv).
+\end{equation}
+Each function \(g_{\cdot}(l,v)\) has \(E\)-norm one for \(l>0\),
+\(0<v<1\), by direct integration of \eqref{eq:g}. Thus the scalar
+integrands are bounded by \(\|h\|_\infty\). We now justify existence
+of the \(E\)-valued process in this formula, including at the initial
+time where the limiting selected lengths diverge.
+
+\begin{proposition}\label{pr:gauss}
+The processes \(X^n\) converge jointly with the martingales of
+Lemma~\ref{le:mart} to a continuous \(E\)-valued process \(X\) given
+by \eqref{eq:cov}. Convergence also holds locally uniformly in \(t,x\).
+The processes \(Y^n\) converge jointly, locally uniformly in \(t,x\),
+to
+\begin{equation}\label{eq:Y}
+ Y_t(x)=J_t(x)+\int_0^t
+ \left(-a_s(x)X_s(x)+2x\int_x^\infty a_s(y)X_s(y)\frac{dy}{y^2}\right)\dd s .
+\end{equation}
+The integral term with prefactor \(x\) is assigned value zero at \(x=0\).
+\end{proposition}
+
+\begin{proof}
+Fix \(0<\delta<T\) and \(R>0\). On \([\delta,T]\) solve
+\begin{equation}\label{eq:trunc}
+ X^{n,\delta,R}_t
+ =\ind_{\{x\le R\}}(B^n_t-B^n_\delta)
+ +\int_\delta^t K_{a^n_s} X^{n,\delta,R}_s\dd s
+\end{equation}
+in the subspace supported in \((0,R]\), with zero extension to
+earlier times. The proof of Theorem~\ref{th:lln} gives local uniform convergence
+of \(a^n\) to \(a\) almost surely, by uniform continuity of \(\psi\).
+Lemma~\ref{le:mart} and continuous dependence for a bounded linear
+integral equation imply convergence in the uniform-in-time \(E\)
+norm to the solution \(X^{\delta,R}\) driven by \(B\) and \(a\).
+For instance the operator difference on this subspace is bounded
+by \(2R\sup_{s\le T,\,x\le R}|a^n_s(x)-a_s(x)|\), so Gronwall's
+inequality applies.
+
+The difference from \eqref{eq:X} has initial error \(X^n_\delta\)
+and driving increments \(\ind_{\{x>R\}}(B^n_t-B^n_\delta)\).
+On successive intervals \([u,2u]\) starting at \(u=\delta\),
+using a shorter final interval if necessary, Lemma~\ref{le:con}
+and Proposition~\ref{pr:block} give, for \(n\delta,R\delta\ge1\),
+\begin{equation}\label{eq:approx}
+ \pnorm{\sup_{t\le T}\norm{X^n_t-X^{n,\delta,R}_t}}2
+ \le C\sqrt\delta+
+       C\big(1+\log(T/\delta)\big) R^{-1/2}.
+\end{equation}
+This argument uses the contraction of the full equation.
+A bound obtained by applying Gronwall's inequality to the full
+error would grow exponentially with \(R\).
+
+For each pair of truncations the corresponding limits are driven by
+the same \(B\), since convergence holds jointly for any finite list.
+By the triangle inequality in \eqref{eq:approx} and lower
+semicontinuity of the second moment, the limits along, for example,
+\(\delta\downarrow0,\ R=\delta^{-2}\), are Cauchy in
+\(L^2(\PP;C([0,T],E))\). This gives \(X\), the asserted joint
+convergence by approximation, and
+\(\EE\sup_{t\le T}\norm{X_t}^2\le C T\).
+For the original càdlàg \(E\)-valued coordinates we use the Skorokhod
+topology throughout. Convergence to continuous paths in this topology
+is uniform in time on a Skorokhod representation. In particular, the
+bounds in Section~\ref{sec:interp} give the same limit for the
+continuous empirical interpolations.
+
+For a bounded test function \(h\), variation of constants in
+\eqref{eq:trunc} for the limit gives
+\[
+ \langle h,X^{\delta,R}_t\rangle
+ =\int_{\delta<s\le t}
+   \langle h,U(t,s)(\ind_{\{x\le R\}}g_{\cdot}(l,v))\rangle\,
+                  \mathcal W(ds,dl,dv).
+\]
+One justification is to iterate the integral equation. At the
+\(m\)-th iteration the scalar integrands are bounded in absolute
+value by \(\|h\|_\infty(2R\|\psi\|_\infty T)^m/m!\), and deterministic
+integration commutes with the Gaussian integral by the \(L^2\)
+isometry. The initial pairing with \(B\) follows by Fubini from
+the integrable coordinate bound in Lemma~\ref{le:mart}.
+Since truncation of \(g\) converges in \(E\) and \(U\) is contractive,
+dominated convergence proves \eqref{eq:cov}. In particular the
+process is Gaussian and adapted to the noise up to time \(t\).
+
+We next recover pointwise values. For \(0\le x\le R_0<\infty\), the
+map
+\[
+ u\longmapsto x^2\int_x^\infty a_s(y)u(y)\frac{dy}{y^2}
+\]
+takes \(E\) continuously into \(C[0,R_0]\), with value zero at zero.
+For \(a^n\) in place of \(a\), joint convergence of these integral
+terms follows first on \(y\le R\) by uniform convergence of the
+coefficients, then on the whole half-line by tightness of
+\(X^n\) in \(E\) with continuous limiting paths. More explicitly,
+the range of \(X\) on \([0,T]\) is compact in \(E\), so its weighted
+tails vanish uniformly as \(R\to\infty\). The same holds in probability
+in the limit superior over \(n\) for \(X^n\), by the preceding
+\(E\)-convergence. The error in replacing \(a^n\) by \(a\) on
+\((0,R]\) is bounded in the gain term by
+\(R_0^2\sup_{s\le T}\norm{X^n_s}\sup_{s\le T,\,y\le R}|a^n_s(y)-a_s(y)|\),
+which tends to zero in probability.
+The initial term \(X^n_0(x)\) vanishes on \([0,R_0]\) for large \(n\).
+The multiplication coefficient \(-x a^n_t(x)\) in \eqref{eq:X} is
+uniformly bounded there. Gronwall's inequality first bounds
+\(\sup_{t\le T,\,x\le R_0}|X^n_t(x)|\) in probability, so the coefficient
+may likewise be replaced by \(-x a_t(x)\) at a cost \(o_{\PP}(1)\).
+A second application gives joint local uniform convergence to the
+continuous version
+\begin{equation}\label{eq:Xpoint}
+ X_t(x)=B_t(x)+\int_0^t
+ \left(-x a_s(x)X_s(x)+x^2\int_x^\infty a_s(y)X_s(y)\frac{dy}{y^2}\right)\dd s .
+\end{equation}
+The continuous version agrees with the \(E\)-valued limit, so its
+values, obtained also by limits of local averages, are jointly Gaussian.
+
+For the ordinary counts the conditional mean of \(j_x\) equals
+one for \(l\le x\), and \(2x/l\) for \(l>x\). The drift is therefore
+\[
+ -H^n_t(x)+2x\int_x^\infty H^n_t(y)\frac{dy}{y^2}.
+\]
+For \(H^n_t(y)\) replaced by \(\Psi(F(ty))\) this is
+\(\dt(tG(tx))\), by \eqref{eq:profile} and integration by parts.
+Subtract the two equations. The preceding integral argument, now
+with prefactor \(2x\), gives \eqref{eq:Y} and the local uniform
+convergence, including at zero. The identities for the ordinary
+and size-biased distributions give, for \(x>0\),
+\begin{equation}\label{eq:YX}
+ Y_t(x)=X_t(x)/x+\int_0^x X_t(y)\frac{dy}{y^2}.
+\end{equation}
+All these limits depend only on the noise up to the indicated time.
+\end{proof}
+
+\subsection{Uniform control of the ordinary empirical distribution}
+
+We now strengthen the convergence for ordinary counts to uniform
+convergence on the full half-line. A bound in \(E\) alone would
+control the integral in \eqref{eq:YX} but miss narrow peaks of
+\(X^n_t(x)/x\). Restricting the contraction estimate to \([R,\infty)\)
+produces the additional term that controls these peaks.
+
+\begin{proposition}\label{pr:global}
+For every \(T<\infty\),
+\begin{align}
+ \pnorm{\sup_{t\le T,\,x\ge0}|Y^n_t(x)|}2&\le C_T,
+ \label{eq:Ymax}\\
+ \pnorm{\sup_{t\le T,\,x\ge R}|Y^n_t(x)-\beta^n_t-r/\sqrt n|}2
+ &\le C_T(1+\log R)R^{-1/2}\quad(R\ge1).
+ \label{eq:Ytail}
+\end{align}
+Thus the convergence of \(Y^n\) in Proposition~\ref{pr:gauss} holds
+uniformly in \(x\in[0,\infty]\), with \(Y_t(\infty)=\beta_t\).
+\end{proposition}
+
+\begin{proof}
+Take \(T\ge1\) and \(1\le R\le n\), and write
+\(\|u\|_{E_R}=\int_R^\infty |u(x)|\,dx/x^2\).
+Apply the proof of Lemma~\ref{le:con} to \(X^n-L\) on \([u,v]\)
+with \(L=B^n-B^n_u\). Integration only over \(x\ge R\) leaves
+a negative term, since \(\int_R^y dx=y-R\). Moving it to the left
+and restoring \(L\) gives
+\begin{align}
+ &\|X^n_v\|_{E_R}
+ +R\int_u^v\int_R^\infty a^n_s(y)|X^n_s(y)|\frac{dy}{y^2}\dd s
+ \notag\\
+ &\qquad\le \|X^n_u\|_{E_R}
+ +\|L_v\|_{E_R}
+ +3\int_u^v\int_R^\infty a^n_s(y)|L_s(y)|\frac{dy}{y}\dd s .
+ \label{eq:flux}
+\end{align}
+Start at \(1/R\), and use consecutive doubling intervals up to
+\(T\), shortening the last interval as necessary.
+By \eqref{eq:block} each error has \(L^2\) norm at most \(C/\sqrt R\).
+For times up to \(1/R\), use \eqref{eq:global} and
+\(R\int_0^{1/R}\|X^n_s\|_E\,ds\le\sup_{s\le1/R}\|X^n_s\|_E\).
+Telescoping \eqref{eq:flux}, including a variable terminal time,
+we obtain
+\begin{equation}\label{eq:fluxbound}
+ \pnorm{\sup_{t\le T}\|X^n_t\|_{E_R}
+ +R\int_0^T\int_R^\infty a^n_s(y)|X^n_s(y)|\frac{dy}{y^2}\dd s}2
+ \le C_T\frac{1+\log R}{\sqrt R}.
+\end{equation}
+
+For \(R\le x\le2R\), divide \eqref{eq:X} by \(x\).
+Its scalar damping rate is \(x a^n_t(x)\ge0\).
+The integral of the absolute value of its gain term is at most twice
+the second term in \eqref{eq:fluxbound}. The response to the additive
+input \(B^n_t(x)/x\) is at most \(2\sup_{s\le T}|B^n_s(x)|/x\):
+subtract the input and integrate the scalar equation with its
+nonnegative damping rate. The initial value divided by \(x\) is
+bounded by \(r/\sqrt n\). Together with \eqref{eq:farnoise} this gives
+\[
+ \pnorm{\sup_{t\le T,\, R\le x\le2R}|X^n_t(x)|/x}2
+ \le C_T(1+\log R)R^{-1/2}.
+\]
+Sum over dyadic intervals to obtain the bound for \(x\ge R\);
+for \(x\ge n\), \(|X^n_t(x)|\le\sqrt n\) suffices, also when \(R>n\).
+Now use the exact identity
+\[
+ Y^n_t(x)-\beta^n_t-r/\sqrt n
+  =X^n_t(x)/x-\int_x^\infty X^n_t(y)\frac{dy}{y^2}.
+\]
+This proves \eqref{eq:Ytail}. On \([0,1]\), use
+\eqref{eq:localnoise}, \eqref{eq:global} and Gronwall's inequality
+in \eqref{eq:X} to bound the maximal \(L^2\) norm of \(X^n\).
+The prelimit equation for \(Y^n\) in the proof of
+Proposition~\ref{pr:gauss} gives the same bound for \(Y^n\) there,
+with initial term at most \(r/\sqrt n\). This proves \eqref{eq:Ymax}.
+Approximation on increasing compact intervals gives the assertion
+about convergence.
+\end{proof}
+
+\begin{lemma}[Higher moments]\label{le:high}
+The bounds \eqref{eq:global} and \eqref{eq:Ymax} hold with the
+\(L^2(\PP)\) norm replaced by any \(L^m(\PP)\) norm, \(m\ge2\),
+with constants depending also on \(m\).
+\end{lemma}
+
+\begin{proof}
+It suffices to consider even integers \(m\ge4\). At small \(ux\)
+let \(D=D^n_{2u}(x)-D^n_u(x)\) in \eqref{eq:jump}. We already know
+\(\EE D\le C(ux)^2\). Since
+\(D\le x(r+N_{2nu})/n\) and \(nu\ge1\), also
+\(\pnorm Dm\le C_m ux\). Interpolation yields
+\[
+ \pnorm D{m/2}\le C_m(ux)^{1+1/(m-1)} .
+\]
+By the martingale moment inequality the bound in \eqref{eq:low}
+for the \(m\)-th norm therefore has exponent
+\(\alpha_m=(1+1/(m-1))/2\) on \(ux\) in the minimum.
+The strict inequality \(\alpha_m>1/2\) is exactly what is needed
+for integration against \(dx/x^2\). At large \(ux\),
+\(\pnorm{L^*(x)}{2m}\le C_m\sqrt x\,(\EE Q_{nu}(x/n)^m)^{1/(2m)}\)
+by \eqref{eq:jump}. Use Lemma~\ref{le:moment} for this factor when
+\(p=1\), and for the \(2m\)-th norm of the slope when \(p>1\).
+The proof of \eqref{eq:prod} now gives the same estimate in the
+\(m\)-th norm, with \(ux\) replaced by \((ux)^{\alpha_m}\) at zero.
+This proves \eqref{eq:block} and \eqref{eq:global} in \(L^m\).
+
+In the spatial grid proof of Lemma~\ref{le:mart}, the right side of
+\eqref{eq:spatial} for moment \(m\) is bounded by
+\(C_{m,T}(\delta^{m/2}+\delta/(b')^{m/2-1})\) by \eqref{eq:birth}.
+On grids with \(\delta\ge1/b'\) the largest adjacent increment thus
+has \(m\)-th norm at most \(C_{m,T}\delta^{1/2-1/m}\). The last-grid
+oscillation is \(O_{m,T}((b')^{-1/2+1/m})\) in that norm, again by
+\eqref{eq:birth} and \eqref{eq:count}. At the left endpoint use
+\eqref{eq:jump} from zero with \(Q\le1\). Thus
+\eqref{eq:localnoise}--\eqref{eq:farnoise} hold in \(L^m\).
+The proof of Proposition~\ref{pr:global} uses only these bounds,
+\eqref{eq:block}, \eqref{eq:global} and the triangle inequality in
+probability norm, together with the bounded moments of
+\(\sup_{t\le T}|\beta^n_t|\). It carries over in \(L^m\).
+\end{proof}
+
+\section{A deterministic number of cuts}
+\label{sec:depois}
+
+Let \(S_n(t)\) be the arrival time of cut \((\lfloor nt\rfloor-r)_+\)
+divided by \(n\), using time zero for cut zero.
+Uniformly on bounded time intervals, \(S_n(t)\to t\) almost surely.
+Since \(N_{nS_n(t)}=(\lfloor nt\rfloor-r)_+\),
+\[
+ \sqrt n(S_n(t)-t)=-\beta^n_{S_n(t)}+O(n^{-1/2}) .
+\]
+The map \(t\mapsto F(t\,\cdot)\) is differentiable in \(E\) for \(t>0\)
+with derivative \(xF'(tx)\). Indeed this derivative has norm one
+and is continuous in \(E\) by continuity of dilation in \(L^1\)
+applied to \(f\). The map itself is 1-Lipschitz down to \(t=0\).
+For the ordinary distribution the derivative of \(tG(tx)\) is
+\(G(tx)+tx f(tx)\). For \(t>0\) this is continuous in \(t\) in
+the uniform norm on the full half-line, since \(u f(u)\to0\) at
+both endpoints by monotonicity and integrability of \(f\).
+It is bounded by two, so the original map is Lipschitz down to zero.
+Hence, jointly in the topologies of Propositions~\ref{pr:gauss}
+and~\ref{pr:global},
+\begin{equation}\label{eq:detlimit}
+ \begin{aligned}
+ \sqrt n\big(D^n_{S_n(t)}(x)-F(tx)\big)&\law
+       Z_t(x)=X_t(x)-\beta_t xF'(tx),\\
+ \sqrt n\big(C^n_{S_n(t)}(x)-tG(tx)\big)&\law
+       W_t(x)=Y_t(x)-\beta_t\big(G(tx)+tx f(tx)\big).
+ \end{aligned}
+\end{equation}
+At time zero both limits are zero. For convergence in \(E\)
+and in the ordinary uniform norm, first restrict to \(t\ge\delta>0\), then use the Lipschitz
+bound and continuity of \(\beta\) at zero.
+For the local uniform coordinates the time change is harmless by
+continuity of the limiting fields. More explicitly, with probability
+tending to one \(S_n([0,T])\subset[0,T+1]\), where the Poisson
+interpolations of Section~\ref{sec:interp} approximate the raw fields
+uniformly in time. After the time change and deterministic recentering
+we can use the fixed-count interpolations there, again at vanishing cost.
+This gives the claimed time-dependent central limit theorem.
+We take \(Z=Z_1\) and \(W=W_1\) in Theorem~\ref{th:clt}.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:clt}]
+Formula \eqref{eq:T} follows from \eqref{eq:YX}. To check that the
+fixed-count variances are positive, fix \(x>0\) and consider the
+last time interval \([1-h,1]\). In \eqref{eq:Xpoint} and \eqref{eq:Y}
+the drift contributions from this interval have \(L^2(\PP)\) norm
+\(O_x(h)\). Indeed \(\sup_{s\le1}\norm{X_s}\) has finite second moment,
+and so does \(\sup_{s\le1}|X_s(x)|\) by \eqref{eq:Xpoint}, the
+martingale bound and Gronwall's inequality.
+
+For the first component the terminal noise over this interval is the
+integral of \(g_x(l,v)-xF'(x)\) against \(\mathcal W\), and for the
+second it is the integral of \(j_x(l,v)-G(x)-xf(x)\).
+Each has variance bounded below by \(c_x h\) for small \(h\).
+Indeed \(\nu_1((2x,\infty))>0\) by positivity of \(f\) and the
+lower bound on \(\tau\). At every \(l>2x\), variation of \(v\) gives
+positive variance for both \(g_x\) and \(j_x\). The second moments
+of these integrands are continuous in time near one.
+The terminal noise is independent of the value accumulated before
+\(1-h\). Subtracting the \(O_x(h)\) drift bound from \(\sqrt{c_xh}\)
+still leaves a positive lower bound on the \(L^2\) norm for small \(h\). This proves nondegeneracy.
+
+Finally \(\norm{F_n-D^n_1}=|N_n-(n-r)|/n\), since each cut increases
+the distribution pointwise and adds \(1/n\) to its norm.
+Likewise \(\|G_n-C^n_1\|_\infty\le2|N_n-(n-r)|/n\) since each cut
+changes an ordinary count by at most two.
+By Lemma~\ref{le:high} and the centered Poisson moment bounds,
+both normalized norms have uniformly bounded \(m\)-th moments
+for any even integer \(m>j\). Uniform integrability gives the limits
+in \eqref{eq:rate}. Continuity and the positive pointwise variances
+give strict positivity.
+\end{proof}
+
+\subsection{The covariance for uniform sampling}
+
+For the uniform rule the clock correction in \eqref{eq:detlimit} can
+be checked explicitly. We show that
+\begin{equation}\label{eq:uniform}
+ \operatorname{Var} W_1(x)=e^{-x}-(1+x^2)e^{-2x}.
+\end{equation}
+For one initial interval this also follows by representing uniform
+spacings as independent mean-one exponentials divided by their sum
+\cite{Pyke}. We derive it from the
+evolution to exhibit the role of the noise at all earlier times.
+
+Here \(a_s=1\). At time \(s\in(0,1)\) write \(t=1-s\).
+In \eqref{eq:cov} the parent length has density \(s^2 l e^{-sl}\),
+so the daughters \(a=vl,\ b=(1-v)l\) are independent rate-\(s\)
+exponentials. A length \(w\) cut by uniform Poisson points of
+intensity \(t\) has expected number of gaps above \(x\) equal to
+\[
+ e^{-tx}H(w),\qquad
+ H(w)=\ind_{\{w>x\}}(1+t(w-x)).
+\]
+The two terms count the start at the old endpoint and the new starts.
+Consequently the coefficient of this noise in \(Y_1(x)\) is
+\[
+ 1-e^{-tx}\Delta,\qquad
+ \Delta=H(a)+H(b)-H(a+b).
+\]
+Indeed, the expected size-biased distribution of these descendants
+solves \(\dot u=K_1u\) by the uniform cut calculation
+\eqref{eq:sem}--\eqref{eq:L}, with initial value \(w\ind_{\{w\le x\}}\)
+as a function of \(x\). Taking the daughter sum minus the parent
+gives \(U(1,s)g\), supported in \((0,l]\). Applying the ordinary-count
+identity \eqref{eq:YX} gives the displayed coefficient. Equivalently,
+one can first average this identity over a small interval about
+\(x>0\), a bounded functional on \(E\), then pass to the point by
+continuity and the Gaussian isometry. The coefficient is bounded
+for fixed \(x\), since the linear parts cancel when both daughters
+exceed \(x\).
+
+Direct integration of the two exponential densities gives
+\[
+ \begin{aligned}
+ \EE\Delta&=e^{-sx}(1-x),\\
+ \EE\Delta^2&=e^{-sx}\big(1-2/s^2+x(s-2+2/s)\big)
+                        +2e^{-2sx}/s^2 .
+ \end{aligned}
+\]
+For example, writing \(m=t/s\), the mixed term
+\(\EE H(a)H(a+b)\) equals \(e^{-sx}(1+3m+3m^2)\) by the
+memoryless property. The other terms use just the first two moments
+above \(x\) of an exponential and of its twofold convolution.
+Subtracting the clock coefficient \(1-e^{-x}(1-x)\) centers the
+noise at every \(s\). Thus
+\[
+ e^{2x}\operatorname{Var}W_1(x)
+ =\int_0^1\left\{
+ \frac{d}{ds}\left[e^{sx}(s-2+2/s)-2/s\right]-(1-x)^2
+ \right\}\dd s .
+\]
+The expression in square brackets tends to \(2x-2\) at zero and
+equals \(e^x-2\) at one, giving \eqref{eq:uniform}.
+
+\section{Asymptotic independence from the large intervals}
+\label{sec:ind}
+
+\begin{proof}[Proof of Theorem~\ref{th:ind}]
+Fix \(0<\delta<T\) and call intervals longer than \(h_n\) large in
+this proof. We reveal the full history up to physical time \(n\delta\).
+Thereafter implement each cut using two independent sets of random
+variables. The first decides whether the cut is in a large interval
+and, if so, chooses the interval and the split point. The second draws
+from the conditional distribution of the cut given that it is in
+a remaining interval. Keep the exponential waiting times independent
+of both sets.
+
+The first decisions can be made from the large intervals alone.
+Their total probability is \(\tau(Q_s(h_n))\), and the rank weights
+of each of them are determined by the masses at and above its
+length. A cut outside them leaves the list unchanged. Consequently,
+on revealing all the first sets of variables at time \(n\delta\),
+the whole sigma field \(\mathcal A_n\) is known. We do not reveal
+the future Poisson clock. This distinction keeps the fluctuation
+of the number of cuts available for \eqref{eq:detlimit}.
+
+Consider a bounded jump function \(k\) from a finite list of
+coordinates in \eqref{eq:white}. Number subsequent cuts by \(i\).
+Given the state just before cut \(i\), let \(m_i\) be the conditional
+mean of \(k\) under the original transition law. Let \(m_i^*\) be
+its conditional mean using the first set of variables at this cut,
+as in the enlarged filtration. For estimates, return temporarily to
+the filtration that reveals the first sets only as they are used.
+In that filtration \(d_i=m_i^*-m_i\) is a martingale difference and
+\begin{equation}\label{eq:reveal}
+ \EE(d_i^2\mid\text{past})\le 4\|k\|_\infty^2\,P_n,
+ \qquad P_n=\tau(Q_{n\delta}(h_n)).
+\end{equation}
+Indeed, the conditional mean given a short cut is a constant given
+the past, and the chance of a large cut is at most \(P_n\).
+The zero-probability conditioning case is covered by the trivial
+bound. Theorem~\ref{th:lln} and \(nh_n\to\infty\) imply
+\(\EE P_n\to0\).
+
+Write \(e_i\) for the fresh mean-one exponential waiting times after
+\(n\delta\). In the compensator of the scaled martingale the change
+over a full holding interval is \(e_i d_i/\sqrt n\).
+For each fixed \(C\), the expected square of the largest partial sum
+up to \(Cn\) such intervals is \(O_C(\EE P_n)\), by \eqref{eq:reveal}
+and independence of the clock. The largest single increment has the
+same bound on its second moment, which also controls a partial final
+interval. Taking \(C>T+1\) covers the time window with probability
+tending to one. Thus using the enlarged compensator changes the late
+martingale by \(o_{\PP}(1)\) uniformly. Applying \eqref{eq:reveal}
+to products of jump functions also gives the same limiting predictable
+covariances as before. These estimates are under the original joint
+law of all random variables, hence apply to the difference of the
+two compensators on the enlarged space.
+
+For any finite linear combination of the increments on \([\delta,T]\),
+the exponential martingale argument of Lemma~\ref{le:mart}, now in
+the enlarged filtration, still has a deterministic limiting exponent.
+The martingale starts at one conditional on the information revealed
+at time \(\delta\). Multiplication by \(V_n\) therefore gives the same
+limiting characteristic function times \(\EE V_n\), up to \(o(1)\).
+The contributions up to \(\delta\) in each fixed martingale coordinate
+are \(O(\sqrt\delta)\) in \(L^2\). Letting \(\delta\downarrow0\)
+and applying the argument also to the sine and cosine of any
+multiple of \(V_n\) shows that in every subsequential joint limit
+with \(V_n\), the full
+limiting noise fields \((B,J,\beta)\) are independent of the limit
+of \(V_n\). Here tightness and the countable dense grids in
+Lemma~\ref{le:mart} suffice to pass from finite-dimensional
+characteristic functions to the fields.
+
+The approximations \eqref{eq:trunc}--\eqref{eq:approx} and
+\eqref{eq:Xpoint}--\eqref{eq:detlimit} express the limiting fluctuations
+as measurable functions of these fields. All the approximation bounds
+hold jointly with the bounded \(V_n\). This proves \eqref{eq:ind}.
+For the vanishing-density maximum take, for example,
+\(h_n=n^{-1/p}/\log n\) and use \eqref{eq:last} below.
+\end{proof}
+
+\subsection{The spatial law at a deterministic intermediate time}
+\label{sec:spatiallaw}
+
+Here is the one spatial input used for both extreme processes. At
+physical time \(t\to\infty\) we have, almost surely, the weak limits
+\begin{align}
+ \sum_I |I|\delta_{(l(I),t|I|)}&\xrightarrow{\rm w} du\,dF(y),
+ \notag\\
+ \frac1t\sum_I\delta_{(l(I),t|I|)}&\xrightarrow{\rm w}du\,f(y)\dd y .
+ \label{eq:spacelaw}
+\end{align}
+Indeed \cite[Proposition~2.8]{MP2} gives the first limit for spatial
+intervals with rational endpoints, weighting each gap by the length
+of its intersection with the spatial interval. Its logarithmic time
+clock has intensity \(e^s\), hence physical time \(e^s-1\), an
+asymptotically unit change of length scale. The largest physical
+length tends to zero by Theorem~\ref{th:lln} and \(F(\infty)=1\),
+so gaps crossing the endpoints do not affect the limit.
+To apply the result with distinct initial lengths, restart at the first
+time all original intervals have split. This is an almost surely finite
+stopping time by the vanishing maximum. Conditional on the partition
+there, the future Poisson increments and choices are fresh, and all
+lengths are almost surely distinct. A finite shift of physical time has
+asymptotically unit scale ratio. For the second convergence
+divide by \(y\) away from zero and use the ordinary spacing law
+at the origin. Its application at time \(t\) follows from
+\((r+N_t)/t\to1\). This proves \eqref{eq:spacelaw}.
+
+\subsection{Poisson births and independence at the smallest scale}
+
+\begin{proof}[Proof of Theorem~\ref{th:small}]
+For now use rescaled physical time \(s\in[0,T]\) and count all births
+of daughters with rescaled length \(w=n^2|I|\le L\), recording their
+locations and birth times. If the current partition has \(m\) intervals,
+the conditional expected number of such births per cut is at most
+\(2L\|\psi\|_\infty m/n^2\), by uniform cutting. Consequently the
+expected total count is \(O_{L,T}(1)\). A gap of length at most
+\(2L/n^2\) is selected at rate at most \(2L\|\psi\|_\infty/n^2\)
+in physical time. Applying the count bound with \(2L\), we see that
+the expected number of cuts in such gaps up to time \(nT\) is
+\(O_{L,T}(1/n)\). For large \(n\) no initial gap lies there.
+This deals both with deaths of counted gaps and with two counted
+births at one cut.
+
+Let \(\phi(s,u,w)\ge0\) be continuous and supported on \(w\le L\).
+Write \(\zeta\) for its sum over the daughters at a cut.
+Given the partition at time \(ns-\), denote the selection probability
+of \(I\) by \(p_I\). The compensator per unit of rescaled time of
+\(1-e^{-\zeta}\), up to errors vanishing in integrated \(L^1\), is
+\begin{equation}\label{eq:birthrate}
+ R_n(s)=\frac2n\sum_I\frac{p_I}{|I|}
+ \int_0^L(1-e^{-\phi(s,l(I),w)})\dd w .
+\end{equation}
+To see this, exclude the negligible cuts in gaps of length at most
+\(2L/n^2\) and integrate the two uniform daughter lengths separately.
+Using the parent's left endpoint for either daughter costs at most
+the modulus of continuity at the largest gap times the birth rate.
+For the terms added back in \eqref{eq:birthrate}, the number of
+excluded gaps is bounded by the number born up to that time, of
+bounded expectation. The bound \(R_n(s)\le C_L(r+N_{ns})/n\)
+and dominated convergence in time justify the replacements.
+
+For each \(s>0\), the ratio \(p_I/|I|\) is the average of \(\psi\)
+over the rank interval of the parent length, including any ties.
+By the uniform convergence of the size-biased distribution to
+the continuous \(F\), it differs from \(\psi(F(ns|I|))\) by \(o(1)\)
+uniformly over the parents. Here local uniform convergence extends
+to the full half-line by \(F(\infty)=1\). By \eqref{eq:spacelaw},
+the limit of \eqref{eq:birthrate} is
+\begin{equation}\label{eq:smallcomp}
+ 2s f(0)\int_0^1\int_0^L(1-e^{-\phi(s,u,w)})\dd w\dd u ,
+ \qquad f(0)=\int_0^\infty\psi(F(y))f(y)\dd y .
+\end{equation}
+The last identity follows from \eqref{eq:profile}. The convergence
+of the compensators holds in integrated \(L^1\).
+
+We check that the same limit holds after the revelation in the
+proof of Theorem~\ref{th:ind}. Restrict initially to \([\delta,T]\).
+Births from parents longer than \(h_n\) have expected total count at
+most \(2TL/(nh_n)\), so we can omit them. At a step for which the
+first set of random variables specifies a large cut, the remaining
+birth rate is zero. At every other step the rate is divided by
+\(1-p\), where \(p\le P_n\) is the current probability of a large cut.
+Stop if the interval count exceeds \(Kn\), \(K>T+2\), and use zero
+increments from time \(\delta\) if \(P_n>1/2\), two exceptions of
+vanishing probability. The rates are now bounded by a deterministic
+constant, and division by \(1-p\) changes them by at most \(C P_n\).
+The expected rescaled time spent waiting for steps designated large
+is \(o(1)\): in the original filtration the conditional probability
+of such a designation is at most \(P_n\), independently of the next
+holding time. Equivalently, at any fixed rescaled time the designation
+of the next jump is still fresh given the unrevealed process up to
+that time. Thus \eqref{eq:smallcomp} holds also for the enlarged
+compensator on this interval.
+
+Finally take the exponential martingale used to prove
+Theorem~\ref{th:ind} and include \(-\zeta\) in the jump exponent,
+using just the retained births. For the Gaussian jump part \(ik/\sqrt n\)
+the additional mixed term in the compensating exponent is bounded by
+\(\|k\|_\infty/\sqrt n\) times the integrated rate of \(1-e^{-\zeta}\),
+so it vanishes. The other new term is the negative integral of
+\eqref{eq:smallcomp} in the limit. The stopped exponentials are bounded
+in modulus by a constant from the variance and birth rate bounds.
+Conditional expectation at time \(\delta\) and the same test functions
+of \(V_n\) as before therefore give the product of the Gaussian
+characteristic function, the Poisson Laplace functional and the
+characteristic function of \(V_n\), up to \(o(1)\).
+The expected number of births before time \(\delta\) is
+\(O_L(\delta^2+\delta/n)\), so we may send \(\delta\) to zero.
+The expected count bounds give tightness on compact sets.
+
+Take \(T>1\). The change to step times \(b(I)/n\) is uniformly
+\(o_{\PP}(1)\) on the time window by the law of large numbers for
+the clock. The limiting birth process has no atom at time one.
+Restricting to the first \(n-r\) cuts and discarding the negligible
+deaths gives the theorem, including the asserted independence by
+\eqref{eq:detlimit}. Integration in \(s,u\) gives rate \(f(0)\)
+for the minimum.
+\end{proof}
+
+\section{Poisson limits for the longest spacings}
+\label{sec:poisson}
+
+Assume the hypotheses of Theorem~\ref{th:poi}. They imply
+\eqref{eq:reg} with \(p=1\). By \(f'=-\psi(F)f\),
+\(1-F(x)\le C e^{-\lambda x/3}\) for large \(x\). Hence
+\[
+ \int_1^\infty |\psi(F(x))-\lambda|\dd x<\infty
+\]
+by the Dini condition. Integration of the logarithmic derivative
+gives \(f(x)\sim A e^{-\lambda x}\) with \(0<A<\infty\).
+It follows that
+\begin{equation}\label{eq:resid}
+ R(a):=\int_a^\infty(w-a)f(w)\dd w
+      \sim (A/\lambda^2)e^{-\lambda a}.
+\end{equation}
+
+Fix a lower mark \(y_0\in\R\). Throughout this proof take
+\[
+ h_y=\frac{\log n+y}{\lambda n},\qquad h=h_{y_0},\qquad s_0=a/h,
+ \qquad t_\pm=n\pm n^{2/3}.
+\]
+We first send \(n\) to infinity for fixed large \(a\) and then send
+\(a\) to infinity. In particular \(s_0<t_-\) for large \(n\).
+We use physical time throughout this section.
+
+\subsection{The partition at the intermediate time}
+
+At \(s_0\) write the partition as \(\cP\).
+For a subinterval \(B\subset[0,1]\) let
+\[
+ L_n(B,y)=\left|\left\{u\in B:\ (u,u+h_y)
+       \text{ lies in a single member of }\cP\right\}\right|,
+\]
+where bars denote Lebesgue measure.
+For fixed \(a,y\) we claim that almost surely
+\begin{equation}\label{eq:location}
+ L_n(B,y)\longrightarrow |B|R(a).
+\end{equation}
+By \eqref{eq:spacelaw}, the measure
+\(\sum_{I\in\cP}|I\cap B|\delta_{s_0|I|}\) converges weakly to
+\(|B|\,dF\).
+Integrating \((1-s_0h_y/w)_+\) against the measure gives
+\eqref{eq:location}, since \(s_0h_y\to a\). The discrepancy at the
+two endpoints of \(B\) is bounded by twice the largest length in
+\(\cP\).
+
+\subsection{A coupling for cuts in intervals longer than the threshold}
+
+Construct the future from a Poisson process on
+\([s_0,\infty)\times[0,1]\times[0,\infty)\) with intensity \(ds\,du\,dq\),
+independently of \(\cP\). In an interval of length \(w\) containing
+the proposed location \(u\), accept a cut if \(q\) is below
+\begin{equation}\label{eq:intensity}
+ \frac{\Psi(D_{s-}(w))-\Psi(D_{s-}(w-))}
+      {D_{s-}(w)-D_{s-}(w-)} .
+\end{equation}
+Only \(q\le\|\psi\|_\infty\) need be considered for the actual process.
+The expression is the required selection probability per unit
+length, including for tied lengths. If \(w>h\), its distance from
+\(\lambda\) is at most \(\omega(Q_{s-}(h))\).
+
+\begin{lemma}\label{le:envelope}
+There is \(\gamma>0\) such that outside an event whose probability
+tends to zero in the indicated double limit,
+\begin{equation}\label{eq:env}
+ Q_{s_0+r'/h}(h)\le \exp\{-\gamma\max(a,r')\}
+ \qquad(r'\ge0).
+\end{equation}
+Consequently the cut intensities in all intervals of length \(>h\)
+lie between \(\lambda-e_a((s-s_0)h)\) and
+\(\lambda+e_a((s-s_0)h)\), where
+\[
+ e_a(r')=\omega(e^{-\gamma\max(a,r')}),\qquad
+ \Delta_a=\int_0^\infty e_a(r')\dd r'\longrightarrow0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose \(0<\gamma<\lambda/4\). By Theorem~\ref{th:lln} and the
+exponential tail, \(Q_{s_0}(h)\le e^{-\gamma a}\) with probability
+tending to one for each sufficiently large \(a\). This bound persists
+by monotonicity. In particular all proposals with \(q\le\lambda/2\)
+in intervals of length \(>h\) are accepted. Any interval of length
+\(>h\) at a later time has contained no such proposal in its interior
+since \(s_0\), because all its ancestors had length \(>h\).
+
+At elapsed time \(j/h\) for integer \(j\), the expected length in
+gaps longer than \(h\) of the proposals alone, with \(q\le\lambda/2\),
+is at most \((1+\lambda j/2)e^{-\lambda j/2}\).
+Indeed the gap containing a fixed point is bounded in length by the
+sum of two independent exponential distances on the full line, of
+rate \(\lambda j/(2h)\). Markov's inequality and a union bound over
+\(j\ge\lfloor a\rfloor\) show that, except on an event of probability
+\(o_a(1)\), these lengths are at most \(e^{-\gamma(j+1)}\)
+simultaneously. Monotonicity yields \eqref{eq:env} at intermediate
+times. Finally
+\(\int_0^\infty\omega(e^{-\gamma r'})\,dr'<\infty\);
+dominated convergence proves the assertion about \(\Delta_a\).
+\end{proof}
+
+\subsection{Extreme gaps of the two Poisson processes}
+
+Use the lower deterministic intensity in Lemma~\ref{le:envelope}
+until \(t_-\), and the upper intensity until \(t_+\), on the same
+space of proposals. Conditional on \(\cP\), these are nested homogeneous
+Poisson processes of locations, with respective intensities \(\rho_-\)
+and \(\rho_+\). The additional points are independent of the lower
+process. We have
+\begin{equation}\label{eq:rho}
+ \rho_-/n\to\lambda,\quad
+ \rho_- h_y=\log n+y-\lambda a-\Delta_a+o(1),\quad
+ h(\rho_+-\rho_-)=2\Delta_a+o(1).
+\end{equation}
+
+We first partition each member of \(\cP\) at just the lower-process
+points, writing \(\rho=\rho_-\). We prove that for fixed \(a\) the
+extreme process on the strip \(y\ge y_0\) has limiting intensity
+\begin{equation}\label{eq:fixeda}
+ du\,\lambda e^{\lambda a+\Delta_a}R(a)e^{-y}\dd y .
+\end{equation}
+A gap starting at an old endpoint exceeds \(h\) with conditional
+probability at most \(e^{-\rho h}\). There are \(r+N_{s_0}=O_{\PP}(n/\log n)\)
+old endpoints, so these gaps are negligible.
+
+For a gap starting at a new point, the conditional expected number
+of starts in \(B\) giving length greater than \(h_y\) is
+\[
+ \rho e^{-\rho h_y} L_n(B,y)
+ \longrightarrow \lambda e^{\lambda a+\Delta_a-y}|B|R(a)
+\]
+by \eqref{eq:location} and \eqref{eq:rho}. The corresponding factorial
+moments follow from the same empty-interval computation. For clarity,
+specify \(m\) distinct new starts in sets \(B_i\) and require gap
+lengths above \(h_{y_i}\). Integration over their locations gives
+the product of the \(m\) first-moment integrands, with the extra
+restriction that no specified start lie in another required empty
+interval. Indeed, after imposing this restriction those intervals
+are disjoint up to endpoints and the Poisson void probabilities
+multiply. This is the elementary Poisson factorial moment formula,
+also obtained by conditioning on the number of uniform points.
+The excluded region has volume at most
+\(2m^2\max_i h_{y_i}=o(1)\) and the integrands are bounded for fixed
+\(a,m,y_0\). Thus the mixed factorial measures factor in the limit.
+Differences of thresholds give the same assertion for bounded mark
+intervals. The factorial moments of all orders on the whole strip
+are bounded by \((\rho e^{-\rho h})^m\), bounded by \(C_a^m\).
+Expanding the generating functions of counts on disjoint rectangles
+therefore proves their independent Poisson limits. The first-moment
+bound at \(y\to\infty\) gives tightness at the upper end of the strip.
+This establishes \eqref{eq:fixeda}.
+
+For fixed \(a\) the probability of a lower-process gap longer than
+\(2h\) tends to zero, by the same first-moment bound with \(2h\).
+Conditional on the lower process, if it has \(m\) gaps longer than
+\(h\) and none longer than \(2h\), the probability that the upper
+process adds a point to any such gap is at most
+\(2mh(\rho_+-\rho_-)\). The counts \(m\) are tight in the successive
+limits by \eqref{eq:fixeda} and \eqref{eq:resid}. Thus this probability
+vanishes in the double limit.
+
+On the event in Lemma~\ref{le:envelope}, every actual gap longer
+than \(h\) at a time in \([t_-,t_+]\) is contained in a lower-process
+gap. Conversely, every lower-process gap longer than \(h\) left
+untouched by the additional upper points has no actual cut in its
+interior: at a first such cut its parent would have length \(>h\),
+and the proposal would be an upper point. Its endpoints are present
+in the actual partition, since a lower proposal at an endpoint has
+an adjacent uncut interval of length \(>h\) at its arrival. Thus
+the extreme gaps, including their locations, agree throughout this
+time window except on an event of vanishing probability.
+The \((n-r)\)-th cut occurs in that window with probability tending
+to one. Letting \(a\to\infty\) in \eqref{eq:fixeda} and using
+\eqref{eq:resid} gives \eqref{eq:poi} and proves
+Theorem~\ref{th:poi}.
+
+\subsection{The extreme process over successive cuts}
+
+The Poisson limit has a simple time dependence on the scale
+\(n/\log n\). For \(t\ge0\) put
+\(m_n(t)=n+\lfloor tn/\log n\rfloor\).
+
+\begin{corollary}\label{co:dynamic}
+Under the hypotheses of Theorem~\ref{th:poi}, replace \(n\) in
+the left side of \eqref{eq:poi} by \(m_n(t)\). The joint limits at
+any finite set of times are given by
+\[
+ \Xi_t=\sum_{(u,y,e)}\ind_{\{e>t\}}\delta_{(u,y+t)},
+\]
+where the triples form a Poisson process of intensity
+\[
+ du\, (A/\lambda)e^{-y}\dd y\, e^{-e}\dd e
+ \qquad (u\in[0,1],\ y\in\R,\ e>0).
+\]
+This process is stationary and independent of the limiting
+Gaussian fluctuations in \eqref{eq:detlimit}.
+\end{corollary}
+
+\begin{proof}
+Fix a time horizon \(T\) and a lower mark \(y_0\).
+By monotonicity of physical lengths, every gap contributing by time
+\(T\) has an ancestor at step \(n\) with mark at least \(y_0-T-1\)
+for all sufficiently large \(n\). With arbitrarily high probability
+there are boundedly many such ancestors and their marks are bounded
+above, by Theorem~\ref{th:poi}. While one persists its mark at
+\(m_n(t)\) is its initial mark plus \(t+o(1)\), uniformly in these
+bounds. At its first split the probability of leaving even one daughter
+long enough to contribute by time \(T\) is \(O(1/\log n)\), since
+all the required physical lengths are within \(O(1/n)\) of
+\((\log n)/(\lambda n)\).
+
+The total length above the ancestral cutoff tends to zero in probability
+at step \(n\) by Theorem~\ref{th:lln} and only decreases thereafter.
+Thus, by \eqref{eq:intensity}, at every subsequent step the chance
+to cut any one surviving ancestor is
+\((1+o_{\PP}(1))\log n/n\), with the error bounded uniformly by a
+quantity measurable at step \(n\). For any finite list of ancestors
+and prescribed survival times \(t_i\), multiply the conditional
+avoidance probabilities over steps. When \(j\) of the survival
+requirements are still active, the factor is
+\(1-(j+o(1))\log n/n\), uniformly on the high probability event.
+The product tends to \(\exp(-\sum_i t_i)\).
+This proves independent exponential lifetimes and the asserted
+joint convergence. Translation of the second coordinate cancels
+the exponential thinning at every time, and the memoryless property
+gives stationarity. Independence follows from Theorem~\ref{th:ind}
+using the ancestral cutoff.
+\end{proof}
+
+\begin{corollary}\label{co:asmax}
+For \(\Psi\in C^1[0,1]\) with \(\lambda=\psi(1)>0\),
+\(\lambda nM_n/\log n\to1\) almost surely.
+\end{corollary}
+
+\begin{proof}
+We give the argument without the Dini condition. In physical time
+\(s\), fix \(\eta>0\) small and start at \(s_0=\eta s\).
+For \(h=c\log s/s\), \(Q_{s_0}(h)\to0\) almost surely by
+Theorem~\ref{th:lln}. On the event that this tail is sufficiently
+small, all subsequent cuts in gaps longer than \(h\) have intensity
+per unit length between \(\lambda-\eta\) and \(\lambda+\eta\).
+Use the proposal construction in \eqref{eq:intensity}.
+For \(c>1/\lambda\) choose \(\eta\) with
+\(c(\lambda-\eta)(1-\eta)>1\). The probability that the lower
+proposals alone up to \(s\) leave a gap longer than \(h\) is at most
+\[
+ (1+\rho)e^{-\rho h},\qquad \rho=(\lambda-\eta)(1-\eta)s .
+\]
+This is summable on any geometric sequence of \(s\)'s and bounds
+the probability of a long actual gap on the specified event.
+
+For the lower bound the start time must be earlier. Fix \(c<1/\lambda\)
+and choose \(\eta>0\) with \(c(\lambda+\eta)<1\). Start at
+\(s_0=a/h\) instead, where \(a\) is a sufficiently large constant.
+By the almost sure spacing law, the required small-tail event holds
+eventually, and the mass in gaps longer than \(2h\) tends to
+\(1-F(2a)>0\). Place disjoint intervals of length \(h\) inside these
+gaps. There are at least \(c_a/h\) such intervals for large \(s\).
+If any receives no upper proposal, it remains uncut until \(s\)
+because its first cut would be in an interval of length at least
+\(h\). One can place the test intervals strictly in the interiors,
+avoiding equality. Conditional on the starting partition, on the
+event just described, the probability of a proposal in every test
+interval is at most
+\[
+ \exp\{-c_a h^{-1}e^{-(\lambda+\eta)sh}\}.
+\]
+This is summable on geometric sequences as well. Borel--Cantelli,
+monotonicity of the maximum and geometric ratios tending to one
+give the physical-time assertion. The law of large numbers for the
+clock gives the claim at deterministic cut counts.
+\end{proof}
+
+\section{Extreme spacings for a vanishing endpoint density}
+\label{sec:min}
+
+In this section \(p>1\) and \eqref{eq:reg} holds. Use discrete steps
+and a physical threshold \(z\). Call an interval long if its length
+is greater than \(z\), and let \(Q\) denote the sum of the long
+lengths. While \(Q\) is fixed and positive, a long interval is
+selected with probability \(\tau(Q)\). A cut in a shorter interval
+does not change the list of long intervals or their individual
+selection probabilities. In particular the waiting time for the next
+long cut is geometric, independent of the long interval then selected
+and of the split fraction. Also
+\begin{equation}\label{eq:step}
+ cQ^p\le\tau(Q)\le C'Q^p,\qquad
+ 0\le Q_{\rm before}-Q_{\rm after}\le2z .
+\end{equation}
+There are \(m=n-r\) cuts. We take \(z\) small enough that the initial
+value of \(Q\) is one.
+
+For the last long interval to disappear, immediately before the
+cut there must be just one, of length at most \(2z\). Thus
+\begin{equation}\label{eq:last}
+ \PP(M_n\le z)\le 1-(1-C'(2z)^p)^m
+\end{equation}
+for small \(z\), by conditioning successively on the past. In the
+other direction Lemma~\ref{le:moment} gives
+\[
+ \PP(M_n>z)\le z^{-1}\EE Q
+        \le C(nz^p)^{-1/(p-1)}
+\]
+for \(n\ge2r\). This proves the two tightness assertions.
+
+\subsection{The lower tail}
+
+Put \(L=(nz^p)^{-1/(p-1)}\) and assume \(L\ge1\).
+Then \(nz^pL^p=L\) and \(zL=(nz)^{-1/(p-1)}\).
+By increasing the constant \(C_0\) in the theorem, we can take
+\(zL\) and \(L/n\) as small as needed, and \(n\) large.
+
+First fix a small constant \(\eta>0\). When \(\eta L\ge 8\),
+consider the first time \(Q\le\eta Lz\). At that time
+\(Q\ge(\eta L-2)z\) by \eqref{eq:step}, so at least
+\(\eta L/4\) further long cuts are required. The conditional probability
+of each long cut is now at most \(C'(\eta Lz)^p\).
+Their count in at most \(n\) more trials is dominated by a binomial
+variable of mean at most \(C'\eta^p L\). Choose \(\eta\) so small that
+this is at most \(\eta L/8\). The binomial exponential bound gives
+\(\PP(M_n\le z)\le e^{-c_1L}\).
+For bounded \(L\ge1\), \eqref{eq:last} bounds the same probability
+away from one uniformly. This proves the left side of \eqref{eq:small}.
+
+For the reverse estimate, at step \(\lfloor m/2\rfloor\) we have
+\(Q\le K Lz\) with probability at least \(1/2\) for some fixed \(K\),
+by Lemma~\ref{le:moment}. Given any such partition, preassign
+independent uniform split fractions to the binary descendants of
+its long intervals. Explore each tree until all its leaves have
+length at most \(z\). Require all the fractions used in this exploration
+to lie in \([1/3,2/3]\). Every resulting leaf has length greater
+than \(z/3\), so there are at most \(3KL\) splits on this event.
+Its probability is at least \(3^{-\lceil 3KL\rceil}\), as is seen
+by exposing the fractions successively. These trees can be exposed
+before sampling any of the subsequent choices of long intervals.
+
+Given the trees, let \(j\) be the number of their splits still required.
+The current long intervals have total length at least \(jz/3\),
+by counting the final leaves below them. Allow
+\(b_n=\lfloor m/(2\lceil 3KL\rceil)\rfloor\) steps for each successive
+long cut. The constant \(C_0\) can ensure \(b_n\ge c_K n/L\).
+By \eqref{eq:step} the conditional chance of each such success
+is at least
+\[
+ 1-\exp(-c b_n(jz/3)^p)\ge c_K'(j/\lceil 3KL\rceil)^p .
+\]
+This holds regardless of the order of the long cuts.
+With \(J=\lceil 3KL\rceil\) and \(c_K'\le1\), multiplication gives
+a lower bound \((c_K')^J(J!/J^J)^p\ge e^{-C_K L}\) even if fewer
+cuts are required. The available steps suffice. Including the
+probabilities of the initial bound and the tree event proves the
+right side of \eqref{eq:small}.
+
+\subsection{The upper tail with its sharp exponential constant}
+
+Now suppose \(\psi(1-v)\sim dpv^{p-1}\). Fix \(0<\eps<d\).
+There is \(\delta>0\) such that when \(Q\le\delta\), every long
+interval of length \(w\) is selected with probability at least
+\((d-\eps)w^p\). In fact if the mass strictly above it is \(u\)
+and the total tied mass is \(v\), the probability is
+\[
+ \frac wv\big(\tau(u+v)-\tau(u)\big)
+ \ge (d-\eps)\frac wv\big((u+v)^p-u^p\big)
+ \ge (d-\eps)w^p .
+\]
+The local density assumption enters here through the difference
+of two nearby values of \(\tau\).
+
+For \(q>1\) use the potential
+\[
+ P_q=\sum_{|I|>z}(|I|/z)^q .
+\]
+After a split the expected sum of the two rescaled daughter powers,
+even counting short daughters, is \(2/(q+1)\) times the parent power.
+Hence, if \(Q\le\delta\), conditional expectation over the next step
+contracts \(P_q\) by a factor at most
+\begin{equation}\label{eq:pq}
+ 1-(d-\eps)(1-2/(q+1))z^p .
+\end{equation}
+
+Run first for \(m_0=\lceil z^{-p}\rceil\) cuts. Then
+\(\EE P_q\le\EE(Q/z)^q\le C_q\) by Lemma~\ref{le:moment}.
+Furthermore
+\begin{equation}\label{eq:early}
+ \PP(Q>\delta\text{ after }m_0\text{ cuts})\le e^{-c_\delta m_0}
+\end{equation}
+for small \(z\). Indeed while \(Q>\delta\), the decrement of \(V(z)\)
+in Lemma~\ref{le:excess} is bounded by \(z/2\) and has conditional
+expectation at least \(c_\delta' z\). It therefore exceeds
+\(c_\delta' z/2\) with probability bounded away from zero.
+After at most \(2/(c_\delta' z)\) such successes the potential is
+exhausted. A binomial lower-tail bound proves \eqref{eq:early},
+since \(m_0z\to\infty\).
+
+To keep \eqref{eq:early} uniform even when \(n\) is arbitrarily large,
+take the initial period to have length
+\(m_1=\max\{m_0,\lceil\eta m\rceil\}\), for fixed \(0<\eta<1\).
+The same proof gives \(e^{-c_\delta m_1}\), and
+\(\EE P_q\le C_q\) still holds since the potential is nonincreasing.
+On \(Q\le\delta\) we can use \eqref{eq:pq} for every remaining step.
+Consequently
+\[
+ \PP(M_n>z)\le e^{-c_\delta m_1}
+ +C_q\exp\big(-(d-\eps)(1-2/(q+1))(m-m_1)z^p\big).
+\]
+Along the sequences in \eqref{eq:large} this gives the desired upper
+bound on the logarithmic scale by sending \(\eta,\eps\) to zero
+and \(q\) to infinity.
+
+For the matching lower bound take the first step at which \(Q\le 5z\),
+which is almost surely finite by Lemma~\ref{le:moment}.
+At this step \(3z<Q\le5z\). We claim that, for each fixed
+\(0<\theta<1/2\), with conditional probability at least \(c_\theta>0\)
+the embedded chain of long cuts reaches a state with just one long
+interval of length in \((z,(1+\theta)z]\).
+Keep one distinguished interval. If it is too large, require it to
+be chosen next and require its left daughter to have length in
+\((z,(1+\theta)z]\). The latter has probability at least \(\theta/5\).
+Keep this daughter. Eliminate every other long interval by requiring
+successive cuts of those intervals with fractions in \([1/3,2/3]\).
+The number of required cuts is bounded by an absolute constant by
+the leaf count used above. At every step the conditional probability
+of choosing any particular long interval given a long cut is bounded
+below by a positive constant, using \(Q\le5z\), \eqref{eq:step} and
+the per-interval lower bound. This proves the claim.
+
+On this event an additional waiting time longer than \(m\) cuts
+in the resulting state implies \(M_n>z\), regardless of the time
+already spent. By independence of future choices,
+\[
+ \PP(M_n>z)\ge c_\theta\big(1-\tau((1+\theta)z)\big)^m .
+\]
+Since \(\tau(v)\sim d v^p\), first taking the logarithmic limit inferior
+and then sending \(\theta\) to zero completes the proof of
+Theorem~\ref{th:min}.
+
+\subsection{Densities on the scale of the maximum}
+
+The two tails give information near zero and infinity. For intermediate
+lengths we need to exclude atoms arising from intervals born very
+early. We use the rank of one marked interval to control its lifetime.
+Throughout this subsection \(\psi(1-v)\sim dpv^{p-1}\), \(p>1\),
+and \(z=n^{-1/p}\).
+
+\begin{lemma}[Survival of a marked interval]\label{le:survival}
+Fix \(0<a<b'<\infty\). In a state with a marked interval of length
+\(w\in[az,b'z]\) distinct from all other lengths, let \(V\) be the
+total length of the marked interval and all intervals longer than it.
+For some \(C<\infty\) and \(\gamma\in(1,p)\), uniformly over such
+states and all sufficiently large \(n\),
+\begin{equation}\label{eq:survival}
+ \PP(\text{survival for the next }\lfloor n/3\rfloor\text{ cuts}\mid
+        \text{state})\le C(z/V)^\gamma .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(1<q<p\). While the interval survives, update \(V\) using the
+same threshold \(w\). Use the truncated function
+\[
+ H(v)=\min\{(Kz)^{-q},\,\max\{\delta^{-q},v^{-q}\}\}
+\]
+for a large constant \(K\) and a small constant \(\delta>0\).
+We claim that \(H(V)\), set to zero at the death of the marked
+interval and thereafter, is a supermartingale.
+
+In the range \(Kz\le V\le\delta+2b'z\) the probability of death
+at the next step is
+\[
+ \tau(V)-\tau(V-w)\ge (d-\eps)p w(V-w)^{p-1}
+\]
+for small enough \(\delta\) and large \(n\). Ties with \(w\)
+at subsequent births have probability zero. A split of a larger
+interval of length \(u>w\) removes at most \(2w\) from \(V\), and
+the expected amount removed conditional on such a parent is
+\(w^2/u\le w\). Thus the expected increase of \(H\) from the
+other cuts is at most
+\[
+ q(V-2w)^{-q-1}w\tau(V)
+ \le q(V-2w)^{-q-1}w(d+\eps)V^p .
+\]
+The expected loss on death is at least
+\((d-\eps)p w(V-w)^{p-1}V^{-q}\).
+Their ratio is bounded above by
+\[
+ \frac{q(d+\eps)}{p(d-\eps)}
+ (1-2b'/K)^{-q-1}(1-b'/K)^{1-p}<1
+\]
+on first choosing \(\eps\) small and then \(K\) large. For
+\(V<Kz\) the function is already at its maximum, and when
+\(V>\delta+2b'z\) no other cut can increase it. This proves the claim.
+
+For \(B\ge K\), survival until the specified time with final rank
+mass at most \(Bz\) has probability at most \(C(Bz/V)^q\), since
+the initial \(H(V)\le C V^{-q}\).
+The probability of a larger final rank mass on survival is at most
+\(C_m B^{-m}\) for every \(m>0\), by applying Lemma~\ref{le:moment}
+at threshold \(az/2\) to the further cuts. Here
+\((nz)^{-1/(p-1)}=z\). Choose \(B=K\max\{1,(V/z)^\eta\}\)
+with \(0<\eta<1-1/q\), and take \(m\eta\ge q(1-\eta)\).
+The two bounds give \eqref{eq:survival} with
+\(\gamma=q(1-\eta)>1\).
+\end{proof}
+
+\begin{theorem}[Local bounds on the density of the maximum]\label{th:density}
+For every compact interval \(J=[a,b']\subset(0,\infty)\) of positive
+length there are \(0<c_J<C_J<\infty\) such that, for every Borel
+set \(B\subset J\) and all sufficiently large \(n\),
+\begin{equation}\label{eq:density}
+ c_J |B|\le \PP(n^{1/p}M_n\in B)\le C_J|B| .
+\end{equation}
+The upper bound holds also for the expected number of rescaled
+spacings in \(B\). In particular every subsequential limit of
+\(n^{1/p}M_n\) has a density bounded above and bounded away from
+zero on compact subintervals of \((0,\infty)\), up to null sets.
+\end{theorem}
+
+\begin{proof}
+For the upper bound, no initial interval has length in \(zJ\) for
+large \(n\). Sum over daughter births at all steps \(i\le n-r\).
+For \(y\in J\) let \(Q_i(y)\) denote the tail mass above \(yz\)
+\emph{before} cut \(i\). The conditional expected number of daughters
+with length in \(z\,dy\) has density at most
+\[
+ \frac2y\tau(Q_i(y))\le C_J Q_i(y)^p
+\]
+in \(y\), since each parent \(u>yz\) contributes density \(2z/u\)
+when selected. For a fixed pre-cut partition, ties of the proposed
+daughter with its sibling or an existing length occur at only finitely
+many \(y\), which may be omitted in this density calculation.
+For such a birth the new rank mass \(V\) of the daughter is at least
+\(Q_i(y)-2yz\) and at least \(yz\). In particular
+\(V\ge Q_i(y)/3\). For \(i\le n/2\), at least \(\lfloor n/3\rfloor\)
+further cuts remain for large \(n\). Lemma~\ref{le:survival} bounds
+the expected density of surviving daughters from these steps by
+\[
+ C_J z^\gamma\sum_{i\le n/2}\EE Q_i(y)^{p-\gamma}
+ \le C'_J z^\gamma\sum_{i\le n/2}(1+iz)^{-(p-\gamma)/(p-1)}
+ \le C''_J .
+\]
+Here Lemma~\ref{le:moment} applies, the exponent in the sum is
+less than one precisely because \(\gamma>1\), and \(nz^p=1\).
+For \(i>n/2\) the birth densities alone sum to at most
+\(C_J n(nz)^{-p/(p-1)}=C_J\). Integration over \(B\) proves both
+upper bounds.
+
+For the lower bound, choose a small fixed \(\eta>0\).
+After \(\lfloor\eta n\rfloor\) cuts the maximum exceeds \(2b'z\)
+with probability at least \(3/4\) by \eqref{eq:last}, on taking
+\(\eta\) small. At that time the mass above \(az\) is at most \(Kz\)
+with probability at least \(3/4\) by Lemma~\ref{le:moment}, on
+taking \(K\) large. On the intersection, require the next cut
+above \(az\) to select a specified interval longer than \(2b'z\)
+and to produce a left daughter of length in \(zB\).
+The conditional probability of the split requirement given the parent
+is at least \(|B|/K\). Keep this daughter and eliminate all other
+intervals above \(az\) by requiring successive middle-third splits
+in specified intervals. The leaf count in the lower-tail proof
+bounds the total number of required cuts above \(az\) by a constant
+\(L_J\), including the first one.
+
+Throughout this construction the mass above \(az\) is at most \(Kz\).
+Every requested parent is selected at the next cut above \(az\)
+with probability bounded away from zero, by the per-interval bound
+used in \eqref{eq:pq}. While a cut is required the total probability
+of a cut above \(az\) is between \(c_J'/n\) and \(C_J'/n\).
+Thus each waiting time has probability bounded away from zero of
+being at most \(\lfloor n/(2L_J)\rfloor\), independently of the
+next parent and split given the state. There are enough steps because
+\(\eta<1/4\). Finally require no further cut above \(az\) through
+the terminal step. This costs a factor at least \((1-C_J'/n)^n\).
+On the resulting event the designated daughter is the maximum.
+Multiplying the bounds proves the first inequality in
+\eqref{eq:density}. The assertion about subsequential limits follows
+by testing against continuous functions supported inside \(J\),
+varying \(J\), and using tightness of the maximum and its reciprocal.
+\end{proof}
+
+\subsection{Almost sure upper and lower envelopes}
+
+\begin{corollary}\label{co:asmin}
+Under \eqref{eq:reg} with \(p>1\) there are deterministic constants
+\(0<c_2<C_2<\infty\) such that almost surely
+\begin{equation}\label{eq:aslow}
+ c_2\le\liminf_{n\to\infty} nM_n^p(\log\log n)^{p-1}\le C_2 .
+\end{equation}
+If \(\psi(1-v)\sim dpv^{p-1}\), then almost surely
+\begin{equation}\label{eq:asup}
+ \limsup_{n\to\infty}\frac{nM_n^p}{\log\log n}=\frac1d .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For the lower bound in \eqref{eq:aslow}, take \(n=2^j\) and
+\(nz^p=c_3/(\log\log n)^{p-1}\) with small \(c_3>0\).
+The probabilities of \(M_n\le z\) are summable by \eqref{eq:small}.
+Monotonicity between consecutive indices gives the lower bound.
+For the upper bound take instead a large constant \(C_3\) in place
+of \(c_3\). Conditional on the state at \(n/2\) intervals, the proof
+of the probability lower bound in \eqref{eq:small} applies uniformly
+to the next \(n/2\) cuts, since Lemma~\ref{le:moment} is uniform
+over initial partitions and the tree construction requires only
+the upper estimate on the remaining long mass. It gives
+\[
+ \PP(M_n\le z\mid\cI_{n/2})
+ \ge \exp\{-C(2/C_3)^{1/(p-1)}\log\log n\}.
+\]
+The sum over \(j\) diverges for large enough \(C_3\).
+The conditional Borel--Cantelli lemma gives the upper bound.
+
+For \eqref{eq:asup} first take \(n_j=\lfloor q^j\rfloor\), \(q>1\),
+and \(n_j z_j^p=c_4\log\log n_j\) with \(c_4>1/d\).
+The probabilities of \(M_{n_j}>z_j\) are summable by \eqref{eq:large}.
+Use monotonicity and then let \(q\downarrow1\) and \(c_4\downarrow1/d\).
+
+Conversely, fix \(0<c_4<1/d\), choose \(\alpha>1\) and \(\theta>0\)
+so that \(\alpha d(1+\theta)^p c_4<1\), and now take
+\(n_j=\lfloor\exp(j^\alpha)\rfloor\), with the same formula for \(z_j\).
+Almost surely \(M_{n_{j-1}}>5z_j\) eventually, by \eqref{eq:last},
+since \(\sum_j n_{j-1}z_j^p<\infty\).
+Starting from this state, the construction of a sole long interval
+in \((z_j,(1+\theta)z_j]\) gives the conditional lower bound
+\[
+ c_\theta(1-\tau((1+\theta)z_j))^{n_j}
+   = j^{-\alpha d(1+\theta)^p c_4+o(1)}
+\]
+for \(\PP(M_{n_j}>z_j\mid\cI_{n_{j-1}})\).
+It applies because the initial long mass exceeds \(5z_j\).
+These bounds have divergent sum almost surely. Another application
+of conditional Borel--Cantelli and \(c_4\uparrow1/d\) finish the proof.
+\end{proof}
+
+\Needspace{24\baselineskip}
+\section*{Acknowledgment}
+
+I asked that new problems be chosen for their mathematical significance
+and that a method found for one case be tested on a wider class of
+problems. Here this led from the largest gap in the max-\(2\) process
+to a study of the choice law, the fluctuations of both empirical
+distributions and the extremes in the two regimes. Astra, an AI
+assistant from OpenAI, located the questions, developed the proofs,
+checked the arguments and drafted the manuscript.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{DW}
+F. Daly and A. Wade,
+Rates of convergence for extremal spacings in Kakutani's random
+interval-splitting process,
+\href{https://arxiv.org/abs/2508.20749v2}{arXiv:2508.20749v2} (2026).
+
+\bibitem{Liu}
+C. Liu, A simpler proof of Kakutani's conjecture on random subdivision
+and its generalizations,
+\href{https://arxiv.org/abs/2508.12154v4}{arXiv:2508.12154v4} (2026).
+
+\bibitem{MP}
+P. Maillard and E. Paquette, Choices and intervals,
+\emph{Israel J. Math.} \textbf{212} (2016), 337--384.
+\href{https://doi.org/10.1007/s11856-016-1289-6}{doi:10.1007/s11856-016-1289-6}.
+Page and proposition references are to
+\href{https://arxiv.org/abs/1402.3931v2}{arXiv:1402.3931v2}.
+
+\bibitem{MP2}
+P. Maillard and E. Paquette, Interval fragmentations with choice:
+equidistribution and the evolution of tagged fragments,
+\emph{Ann. Appl. Probab.} \textbf{32} (2022), 3537--3571.
+\href{https://doi.org/10.1214/21-AAP1766}{doi:10.1214/21-AAP1766}.
+The assumption and proposition numbers refer to
+\href{https://arxiv.org/abs/2006.16932v1}{arXiv:2006.16932v1}.
+
+\bibitem{Pyke}
+R. Pyke, Spacings,
+\emph{J. R. Stat. Soc. Ser. B} \textbf{27} (1965), 395--436.
+\href{https://doi.org/10.1111/j.2517-6161.1965.tb00602.x}{doi:10.1111/j.2517-6161.1965.tb00602.x}.
+
+\end{thebibliography}
+\end{document}
